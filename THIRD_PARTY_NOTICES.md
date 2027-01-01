@@ -49,11 +49,10 @@ DataForge 没有修改任何官方 Python 文件，也没有插入模型或训�
 
 ## 3. 训练与核验依赖
 
-`requirements.lock.txt` 是已批准训练环境中 `pip freeze --all` 的 48 行原样副本，列出 PyTorch、NumPy、SciPy、scikit-learn、TensorBoard、delu、rtdl_num_embeddings、rtdl_revisiting_models 等第三方包及其确切版本。每个包适用其各自许可证；本仓库只记录锁定版本，不重新分发这些包的代码，也不改变其许可。
+`requirements.lock.txt` 是本机现有训练环境中 `pip freeze --all` 的 48 行原样副本，列出 PyTorch、NumPy、SciPy、scikit-learn、TensorBoard、delu、rtdl_num_embeddings、rtdl_revisiting_models 等第三方包及其确切版本。每个包适用其各自许可证；本仓库只记录锁定版本，不重新分发这些包的代码，也不改变其许可。
 
-开发环境里的 Ruff、pytest、NumPy 由系统提供，未安装进训练环境。
+开发与核验用的 Ruff、pytest、NumPy、matplotlib 由系统提供，未安装进训练环境。
 
 ## 4. 项目原创代码的许可（待用户决定）
 
-`src/dataforge/`、`tests/`、项目自有 README/说明及其他非上游内容的许可证**尚未选择**。按当前范围，本轮不创建根目录 `LICENSE`，也不在任何文件中声称原创部分已采用特定许可证。这一待定只涉及项目原创内容，不改变 `third_party/tabm/` 下 Apache-2.0 上游代码、六份官方配置和上游数据的既有许可与署名要求。
-
+`src/dataforge/`、`tests/`、项目自有 README/说明及其他非上游内容的许可证**尚未选择**。目前不创建根目录 `LICENSE`，也不在任何文件中声称原创部分已采用特定许可证。这一待定只涉及项目原创内容，不改变 `third_party/tabm/` 下 Apache-2.0 上游代码、六份官方配置和上游数据的既有许可与署名要求。

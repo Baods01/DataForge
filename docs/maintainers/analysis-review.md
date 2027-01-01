@@ -1,17 +1,21 @@
-# 独立复核报告：正式结果分析证据包与定级结论（t2）
+# 内部技术复核记录：正式结果分析证据包与定级结论（t2）
+
+> **内部维护者记录（非入门材料）。** 本文是当时对分析证据包与定级结论的一份技术复核记录，面向维护者，保留历史过程与结论；新读者请从根目录 `README.md` 和 `results/analysis/README.md` 开始，不需要先读本文。
+>
+> 文件后来从 `results/analysis/REVIEW.md` 移到 `docs/maintainers/analysis-review.md`，以免与读者说明混淆。记录中的章节号、文件路径、哈希与“当时”的状态属于历史快照；与当前公开文档不一致时，以根目录 `README.md`、`results/analysis/README.md` 及其生成脚本为准。原报告引用过不公开的内部口径文档，相关处已改为指向公开的定级规则（`results/analysis/README.md` 第 2 节）。
 
 - 复核人：independent-reviewer（未参与 `analyze` 实现、测试编写与产物生成）
 - 复核对象：`results/analysis/` 证据包（`README.md`、`summary.json`、4 个 CSV、2 张 PNG），`src/dataforge/analyze.py`、`src/dataforge/cli.py` 的 `analyze` 子命令、`tests/test_analysis.py`，以及根 `README.md` 的相应修订
-- 复核方式：只读。除新增本文件 `results/analysis/REVIEW.md` 外，复核人未修改实现者文件、原始证据、冻结口径或 Git 状态；未训练、未重跑正式实验、未新增种子
+- 复核方式：只读。除新增本复核报告（当时位于 `results/analysis/REVIEW.md`，现移至 `docs/maintainers/analysis-review.md`）外，复核人未修改实现者文件、原始证据、冻结口径或 Git 状态；未训练、未重跑正式实验、未新增种子
 - 最终结论：**通过**。未发现需要修订的问题；数值、定级、口径边界、只读性、可重复性与质量检查均成立。文末列出若干仅属浮点末位/记录取整的说明性事项，不影响任何报告值或结论
 
 ## 1. 复核范围与只读边界
 
-先读了 analysis 的完成回执、`results/analysis/README.md`、`_docs/课程设计/03_实验目标与验收口径.md` 第三至六节、根 `README.md` 第 2、6 节（并通读其修订差异），以及 `results/formal` 六份 `report.json`、`summary.json`、`record.json`、`manifest.json`。
+先读了 analysis 的完成回执、`results/analysis/README.md`（含公开的定级规则）、根 `README.md` 第 2、6 节（并通读其修订差异），以及 `results/formal` 六份 `report.json`、`summary.json`、`record.json`、`manifest.json`。
 
 数值核对没有采用“再跑一遍分析脚本然后相信它的输出”的方式：复核人另写了一个**独立脚本**（放在系统临时目录，不进入仓库），只用 Python 标准库 `json`/`statistics`/`math` 与 `numpy` 直接读取六次运行的原始 JSON 和归档预测、本地冻结标签，从零复算逐次准确率、均值、样本标准差、范围、差值、`D`/`W`、等级、参数量与墙钟倍数、混淆矩阵，再与 `summary.json`、4 个 CSV、README 表格和图逐项对照。该脚本不导入 `dataforge` 的任何模块。
 
-只读性实测：复核前对 `results/formal`、`results/analysis`、`src`、`tests`、`configs`、`_docs` 共 119 个文件记录 SHA-256 基线；完成 `verify`、三次 `analyze`（输出到系统临时目录）、ruff、pytest 后重算，**0 个文件变化**。`git status --porcelain` 在复核前后一致（仅实现者原有的 `README.md`、`pyproject.toml`、`src/dataforge/cli.py` 修改与 `results/analysis/`、`analyze.py`、`tests/test_analysis.py` 未跟踪项）。复核结束时本文件是复核人唯一新增的文件。
+只读性实测：复核前对 `results/formal`、`results/analysis`、`src`、`tests`、`configs` 以及本地工作区的内部文档共 119 个文件记录 SHA-256 基线；完成 `verify`、三次 `analyze`（输出到系统临时目录）、ruff、pytest 后重算，**0 个文件变化**。`git status --porcelain` 在复核前后一致（仅实现者原有的 `README.md`、`pyproject.toml`、`src/dataforge/cli.py` 修改与 `results/analysis/`、`analyze.py`、`tests/test_analysis.py` 未跟踪项）。复核结束时复核报告是复核人唯一新增的文件。
 
 ## 2. 独立复算的关键数值
 
@@ -49,7 +53,7 @@
 
 - `D = (1.303538175046548 + 3.5381750465549366 + 2.7932960893854775)/3 = 2.545003103662321` 个百分点（独立复算与 summary 完全一致）；判定用四舍五入到 9 位小数为 `2.545003104`。
 - `W = 3`（严格 `>` 计数，3/3；无平局）。
-- 冻结规则（`_docs/课程设计/03_实验目标与验收口径.md` 第六节）：支持 = `D ≥ 0.65` 个百分点且 `W ≥ 2`；部分支持 = `D > 0` 但不满足上条；不支持 = 有效且 `D ≤ 0`；证据不足 = 有效运行不齐/协议破坏/关键记录缺失。代入：`2.545003104 ≥ 0.65` 且 `3 ≥ 2` → **支持（supported）**。
+- 公开的定级规则（`results/analysis/README.md` 第 2 节）：支持 = `D ≥ 0.65` 个百分点且 `W ≥ 2`；部分支持 = `D > 0` 但不满足上条；不支持 = 有效且 `D ≤ 0`；证据不足 = 有效运行不齐/协议破坏/关键记录缺失。代入：`2.545003104 ≥ 0.65` 且 `3 ≥ 2` → **支持（supported）**。
 - 代码核对：`constants.METHODS=("mlp","tabm")`、`SEEDS=(0,1,2)`、`FORMAL_ORDER` 恰为 6 项；`grade_result` 仅在 `evidence_valid` 且配对种子数 == 3 时按 `round(D,9)` 判级，阈值常量 `SUPPORT_MIN_D_PP=0.65`、`SUPPORT_MIN_W=2`，与冻结口径一致。`summary.grading.uses_seeds=[0,1,2]`，无额外种子；`no_significance_test=true`、`auxiliary_metrics_used=false`、`new_seeds_added=false`。
 
 ### 2.4 参数量倍数与端到端墙钟倍数（分子 TabM，分母 MLP）
@@ -84,12 +88,12 @@
 
 `summary.literature_references` 两条均为 `is_local_result=false`，各有独立 `id`/`source`/说明，且未进入 `methods`、`comparison` 或 `grading`：
 
-| 来源 | MLP | TabM | 与冻结口径文件第 35 行 |
+| 来源 | MLP | TabM | 与公开的定级口径 |
 |---|---|---|---|
 | 论文附录 Table 19（Wine，Single model 列） | 0.7778±0.0153 | 0.7943±0.0124 | 一致 |
 | 作者同划分 15 种子旧报告（0 号划分） | 0.790068±0.013063 | 0.803104±0.006314 | 一致 |
 
-README 4.3 表将两者标为“原文侧参考，不是本机结果”，并声明不混算、不相互混算、不用于本机定级；本机数值只来自 `results/formal` 六次运行。第二条的 `source` 明确写出“未由本次分析重新读取作者仓库”，表述诚实。复核人只在仓库内与冻结口径文件对照，未联网重新核对论文原表或作者仓库（外部原文核对不在本机证据包可验证范围内）。
+README 4.3 表将两者标为“原文侧参考，不是本机结果”，并声明不混算、不相互混算、不用于本机定级；本机数值只来自 `results/formal` 六次运行。第二条的 `source` 明确写出“未由本次分析重新读取作者仓库”，表述诚实。复核人只在仓库内与公开的定级规则（`results/analysis/README.md` 第 2 节）对照，未联网重新核对论文原表或作者仓库（外部原文核对不在本机证据包可验证范围内）。
 
 ## 3. 执行的命令与实测结果
 
@@ -152,4 +156,4 @@ README 4.3 表将两者标为“原文侧参考，不是本机结果”，并声
 
 ## 6. 结论
 
-**通过。** 未发现数值错误、口径混用、定级不符、结论夸大、原文参考冒充本机结果、不可复跑或质量门禁失败。证据包可以提交为正式结果分析证据包；根 README 与 `results/analysis/README.md` 的适用边界与冻结口径一致。
+**通过。** 未发现数值错误、口径混用、定级不符、结论夸大、原文参考冒充本机结果、不可复跑或质量门禁失败。证据包可以提交为正式结果分析证据包；根 README 与 `results/analysis/README.md` 的适用边界与公开规则一致。

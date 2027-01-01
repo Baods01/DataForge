@@ -2,6 +2,8 @@
 
 本目录只做一件事：把六次正式运行（`mlp-seed-{0,1,2}`、`tabm-seed-{0,1,2}`）的**原始小产物**和仓库相对路径的索引/计时/核验记录保存在 Git 中，供只读核对。它不是汇总表或报告，不比较方法，不做等级判断。
 
+> 本目录保存的是原始六次正式运行，不会被后续重跑或分析改写。后来在本机已有环境按原配置重新跑出的六次，是另一份复核材料，放在 [`results/repro/README.md`](../repro/README.md)，不属于本归档。想看结论与图表请直接读 [`results/analysis/README.md`](../analysis/README.md)。
+
 ## 目录内容
 
 ```text
@@ -64,7 +66,7 @@ NumPy 使用银行家舍入：保存的 float32 概率恰为 `0.5` 时，标签�
 # 只读：仅仓库内归档、配置与锁文件
 python -m dataforge verify
 
-# 只读：另外用本地真实标签独立重算准确率（先按 README 第 4 节准备数据）
+# 只读：另外用本地真实标签独立重算准确率（先按根目录 README.md 第 4 节准备数据）
 python -m dataforge verify --labels-dir third_party\tabm\paper\data\classif-num-medium-0-wine
 
 # 只读：只复核一次
@@ -72,3 +74,9 @@ python -m dataforge verify --run mlp-seed-2
 ```
 
 2027-01-02 的归档核验结果（详见 `verification.json`）：archive-only 模式下六次全部 valid（每次 61/61 项，归档级 11/11 项）；另用本地真实标签运行 `--labels-dir` 时六次全部 valid（每次 70/70 项，含逐 split 重算与平局标签核对）。`python -m dataforge verify --output results/formal/verification.json` 重新生成的 archive-only 记录与已保存的 `verification.json` 完全一致。`record.json` 的规范化与归档过程由 `python -m dataforge archive` 实现，原始 `.work` 现场不被修改。
+
+### 你应看到什么、下一步去哪
+
+- **预期输出**：不带参数运行时，首行是 `Archive verification (archive-only): runs 6/6 valid; archive checks 11/11`，随后六行都是 `VALID ... checks=61/61`，最后一行是 `RESULT: PASS (all six valid)`，退出码 0；带 `--labels-dir` 时模式变为 `archive+labels`，每次为 `70/70`，结论相同。默认只读，不写任何文件；只有显式加 `--output <路径>` 才会写出机器可读的 JSON。若要在本地另存一份核验结果，建议输出到临时或 `.work` 下的路径，不要随意覆盖本目录已提交的 `verification.json`。
+- **如果失败**：命令会列出失败项并以退出码 1 结束（例如本目录文件被改动、manifest 与原始文件不符）；先恢复归档文件，不要改 manifest 或 `verification.json` 去迎合检查。
+- **看完原始证据之后**：想直接看汇总、图与定级，打开 [`results/analysis/README.md`](../analysis/README.md)；想在本机重跑六次并核对，按根目录 `README.md` 第 3 节确认前提、第 5.5 节运行，再用 `python -m dataforge verify-rerun` 对照本归档，复核记录见 [`results/repro/README.md`](../repro/README.md)。

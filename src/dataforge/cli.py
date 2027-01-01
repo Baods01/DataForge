@@ -14,6 +14,7 @@ from .archive import build_archive
 from .data import DataPreparationError, prepare_dataset
 from .integrity import write_json
 from .provenance import check_provenance
+from .rerun import verify_rerun
 from .runner import launch, plan_run
 from .verify import verify_archive
 
@@ -70,6 +71,66 @@ def _cmd_verify(args: argparse.Namespace) -> int:
         write_json(args.output, report)
     _print_verification(report)
     return 0 if report["all_valid"] else 1
+
+
+def _print_rerun_verification(report: dict[str, Any]) -> None:
+    print(
+        f"Rerun verification: runs {report['valid_runs']}/{report['runs_checked']} valid; "
+        f"global checks {report['global_checks_passed']}/{report['global_checks_total']}"
+    )
+    if report["global_checks_failed"]:
+        print("  global failures:")
+        _print_failures(report["global_checks_failed"], report["global_failures"])
+    for run in report["runs"]:
+        comparison = run["comparison"]
+        print(
+            f"  {run['status'].upper():7} {run['key']} checks={run['checks_passed']}/"
+            f"{run['checks_total']} comparison={comparison.get('status')}"
+        )
+        _print_failures(run["checks_failed"], run["failures"])
+        accuracy = comparison.get("test_accuracy") or {}
+        parameters = comparison.get("n_parameters") or {}
+        if (
+            accuracy.get("rerun_decimal") is not None
+            and accuracy.get("archived_decimal") is not None
+        ):
+            print(
+                f"          test accuracy rerun={accuracy['rerun_decimal']} "
+                f"({accuracy['rerun_percent']:.6f} pp) archived={accuracy['archived_decimal']} "
+                f"({accuracy['archived_percent']:.6f} pp) diff={accuracy['difference_pp']:+.6f} pp"
+            )
+            print(
+                f"          n_parameters rerun={parameters.get('rerun')} "
+                f"archived={parameters.get('archived')} diff={parameters.get('difference')}"
+            )
+        if comparison.get("differing_fields"):
+            print("          differing fields: " + ", ".join(comparison["differing_fields"]))
+    print("  wall clock (observation only, never a pass criterion):")
+    for run in report["runs"]:
+        timing = run.get("timing")
+        if timing and timing.get("wall_clock_seconds") is not None:
+            print(
+                f"    {run['key']}: rerun={timing['wall_clock_seconds']} s "
+                f"archived={timing.get('archived_wall_clock_seconds')} s"
+            )
+    verdict_lines = {
+        "consistent": "CONSISTENT (all six valid; compared values identical to results/formal)",
+        "different": "DIFFERENT (six runs valid but compared values differ from results/formal)",
+        "invalid": "INVALID (rerun verification failed)",
+    }
+    print(f"RESULT: {verdict_lines[report['verdict_code']]}")
+
+
+def _cmd_verify_rerun(args: argparse.Namespace) -> int:
+    report = verify_rerun(
+        root=args.root,
+        records_root=args.records_root,
+        output_root=args.output_root,
+    )
+    if args.output is not None:
+        write_json(args.output, report)
+    _print_rerun_verification(report)
+    return int(report["exit_code"])
 
 
 def _cmd_analyze(args: argparse.Namespace) -> int:
@@ -223,6 +284,33 @@ def build_parser() -> argparse.ArgumentParser:
         "--output", type=Path, default=None, help="also write the JSON verification report"
     )
     verify.set_defaults(func=_cmd_verify)
+
+    rerun_verify = subparsers.add_parser(
+        "verify-rerun",
+        help="read-only: verify the six rerun outputs against the archived formal results",
+    )
+    _add_common_root(rerun_verify)
+    rerun_verify.add_argument(
+        "--records-root",
+        type=Path,
+        default=None,
+        help=(
+            "rerun records root written by the run command (default: .work/dataforge/runs/repro-v1)"
+        ),
+    )
+    rerun_verify.add_argument(
+        "--output-root",
+        type=Path,
+        default=None,
+        help=(
+            "rerun official output root written by the run command "
+            "(default: third_party/tabm/paper/exp/dataforge-repro-v1)"
+        ),
+    )
+    rerun_verify.add_argument(
+        "--output", type=Path, default=None, help="also write the JSON rerun verification report"
+    )
+    rerun_verify.set_defaults(func=_cmd_verify_rerun)
 
     analyze = subparsers.add_parser(
         "analyze",

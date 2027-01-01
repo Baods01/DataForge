@@ -1,0 +1,990 @@
+{
+  "tool": "dataforge verify-rerun",
+  "kind": "dataforge.rerun-verification",
+  "verification_version": 1,
+  "scope": {
+    "purpose": "read-only verification of six reruns launched in the existing local environment against the archived formal results",
+    "is_original_formal_evidence": false,
+    "is_rerun_review_only": true,
+    "rewrites_grading": false,
+    "reference": "results/formal"
+  },
+  "inputs": {
+    "records_root": ".work/dataforge/runs/repro-v1",
+    "output_root": "third_party/tabm/paper/exp/dataforge-repro-v1",
+    "archive_reference": "results/formal",
+    "archive_manifest": {
+      "path": "results/formal/manifest.json",
+      "sha256": "3ea93c9fd33895219e04a4a131ee38e74ebaed28b83191de36b15763b4fd7192"
+    }
+  },
+  "labels": {
+    "recomputed_from_predictions": true,
+    "directory": "third_party/tabm/paper/data/classif-num-medium-0-wine",
+    "note": "local frozen labels loaded; rerun predictions were converted with the official np.round rule and checked against the rerun report"
+  },
+  "global_checks_total": 11,
+  "global_checks_passed": 11,
+  "global_checks_failed": [],
+  "global_failures": {},
+  "runs_checked": 6,
+  "valid_runs": 6,
+  "all_six_valid": true,
+  "all_comparisons_identical": true,
+  "runs": [
+    {
+      "key": "mlp-seed-0",
+      "method": "mlp",
+      "seed": 0,
+      "status": "valid",
+      "checks_total": 50,
+      "checks_passed": 50,
+      "checks_failed": [],
+      "failures": {},
+      "comparison": {
+        "status": "identical",
+        "test_accuracy": {
+          "rerun_decimal": 0.7932960893854749,
+          "archived_decimal": 0.7932960893854749,
+          "rerun_percent": 79.3296089385475,
+          "archived_percent": 79.3296089385475,
+          "difference_decimal": 0.0,
+          "difference_pp": 0.0,
+          "equal": true
+        },
+        "n_parameters": {
+          "rerun": 193106,
+          "archived": 193106,
+          "difference": 0,
+          "equal": true
+        },
+        "metrics": {
+          "train": {
+            "rerun": {
+              "score": 0.9076664801343033,
+              "accuracy": 0.9076664801343033,
+              "cross-entropy": 0.22910656665725895,
+              "roc-auc": 0.9695203523328523
+            },
+            "archived": {
+              "score": 0.9076664801343033,
+              "accuracy": 0.9076664801343033,
+              "cross-entropy": 0.22910656665725895,
+              "roc-auc": 0.9695203523328523
+            },
+            "equal": true
+          },
+          "val": {
+            "rerun": {
+              "score": 0.8608695652173913,
+              "accuracy": 0.8608695652173913,
+              "cross-entropy": 0.42871052425693307,
+              "roc-auc": 0.9125786640382136
+            },
+            "archived": {
+              "score": 0.8608695652173913,
+              "accuracy": 0.8608695652173913,
+              "cross-entropy": 0.42871052425693307,
+              "roc-auc": 0.9125786640382136
+            },
+            "equal": true
+          },
+          "test": {
+            "rerun": {
+              "score": 0.7932960893854749,
+              "accuracy": 0.7932960893854749,
+              "cross-entropy": 0.5314689199039517,
+              "roc-auc": 0.8649972253052164
+            },
+            "archived": {
+              "score": 0.7932960893854749,
+              "accuracy": 0.7932960893854749,
+              "cross-entropy": 0.5314689199039517,
+              "roc-auc": 0.8649972253052164
+            },
+            "equal": true
+          }
+        },
+        "report_fields_excluding_time": {
+          "equal": true,
+          "differing": []
+        },
+        "summary_fields_excluding_time": {
+          "equal": true,
+          "differing": []
+        },
+        "predictions": {
+          "splits": {
+            "train": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                1787
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                1787
+              ],
+              "archived_dtype": "float32"
+            },
+            "val": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                230
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                230
+              ],
+              "archived_dtype": "float32"
+            },
+            "test": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                537
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                537
+              ],
+              "archived_dtype": "float32"
+            }
+          },
+          "all_splits_bitwise_equal": true,
+          "file_bytes_identical": true
+        },
+        "differing_fields": [],
+        "rule": "exact equality, no tolerance: test accuracy (decimal and percentage points), n_parameters, every report/summary top-level field except time, and each prediction array bit-for-bit"
+      },
+      "timing": {
+        "wall_clock_seconds": 8.973884,
+        "archived_wall_clock_seconds": 8.514328,
+        "difference_seconds": 0.459556,
+        "official_report_time": {
+          "rerun": "0:00:05.595361",
+          "archived": "0:00:05.303210",
+          "role": "secondary observation only, never end-to-end timing"
+        },
+        "note": "observation only; not compared for equality and never decides the verdict"
+      },
+      "local_labels_recompute": {
+        "performed": true,
+        "recomputed_accuracy_decimal": {
+          "train": 0.9076664801343033,
+          "val": 0.8608695652173913,
+          "test": 0.7932960893854749
+        },
+        "equals_report": true
+      }
+    },
+    {
+      "key": "mlp-seed-1",
+      "method": "mlp",
+      "seed": 1,
+      "status": "valid",
+      "checks_total": 50,
+      "checks_passed": 50,
+      "checks_failed": [],
+      "failures": {},
+      "comparison": {
+        "status": "identical",
+        "test_accuracy": {
+          "rerun_decimal": 0.7746741154562383,
+          "archived_decimal": 0.7746741154562383,
+          "rerun_percent": 77.46741154562383,
+          "archived_percent": 77.46741154562383,
+          "difference_decimal": 0.0,
+          "difference_pp": 0.0,
+          "equal": true
+        },
+        "n_parameters": {
+          "rerun": 193106,
+          "archived": 193106,
+          "difference": 0,
+          "equal": true
+        },
+        "metrics": {
+          "train": {
+            "rerun": {
+              "score": 0.9916060436485731,
+              "accuracy": 0.9916060436485731,
+              "cross-entropy": 0.04105683774506393,
+              "roc-auc": 0.999797077922078
+            },
+            "archived": {
+              "score": 0.9916060436485731,
+              "accuracy": 0.9916060436485731,
+              "cross-entropy": 0.04105683774506393,
+              "roc-auc": 0.999797077922078
+            },
+            "equal": true
+          },
+          "val": {
+            "rerun": {
+              "score": 0.8695652173913043,
+              "accuracy": 0.8695652173913043,
+              "cross-entropy": 0.5442400497161826,
+              "roc-auc": 0.9216013344453713
+            },
+            "archived": {
+              "score": 0.8695652173913043,
+              "accuracy": 0.8695652173913043,
+              "cross-entropy": 0.5442400497161826,
+              "roc-auc": 0.9216013344453713
+            },
+            "equal": true
+          },
+          "test": {
+            "rerun": {
+              "score": 0.7746741154562383,
+              "accuracy": 0.7746741154562383,
+              "cross-entropy": 0.8710349677899416,
+              "roc-auc": 0.8588582130965593
+            },
+            "archived": {
+              "score": 0.7746741154562383,
+              "accuracy": 0.7746741154562383,
+              "cross-entropy": 0.8710349677899416,
+              "roc-auc": 0.8588582130965593
+            },
+            "equal": true
+          }
+        },
+        "report_fields_excluding_time": {
+          "equal": true,
+          "differing": []
+        },
+        "summary_fields_excluding_time": {
+          "equal": true,
+          "differing": []
+        },
+        "predictions": {
+          "splits": {
+            "train": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                1787
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                1787
+              ],
+              "archived_dtype": "float32"
+            },
+            "val": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                230
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                230
+              ],
+              "archived_dtype": "float32"
+            },
+            "test": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                537
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                537
+              ],
+              "archived_dtype": "float32"
+            }
+          },
+          "all_splits_bitwise_equal": true,
+          "file_bytes_identical": true
+        },
+        "differing_fields": [],
+        "rule": "exact equality, no tolerance: test accuracy (decimal and percentage points), n_parameters, every report/summary top-level field except time, and each prediction array bit-for-bit"
+      },
+      "timing": {
+        "wall_clock_seconds": 14.295483,
+        "archived_wall_clock_seconds": 13.155848,
+        "difference_seconds": 1.139635,
+        "official_report_time": {
+          "rerun": "0:00:10.861022",
+          "archived": "0:00:09.889599",
+          "role": "secondary observation only, never end-to-end timing"
+        },
+        "note": "observation only; not compared for equality and never decides the verdict"
+      },
+      "local_labels_recompute": {
+        "performed": true,
+        "recomputed_accuracy_decimal": {
+          "train": 0.9916060436485731,
+          "val": 0.8695652173913043,
+          "test": 0.7746741154562383
+        },
+        "equals_report": true
+      }
+    },
+    {
+      "key": "mlp-seed-2",
+      "method": "mlp",
+      "seed": 2,
+      "status": "valid",
+      "checks_total": 50,
+      "checks_passed": 50,
+      "checks_failed": [],
+      "failures": {},
+      "comparison": {
+        "status": "identical",
+        "test_accuracy": {
+          "rerun_decimal": 0.776536312849162,
+          "archived_decimal": 0.776536312849162,
+          "rerun_percent": 77.6536312849162,
+          "archived_percent": 77.6536312849162,
+          "difference_decimal": 0.0,
+          "difference_pp": 0.0,
+          "equal": true
+        },
+        "n_parameters": {
+          "rerun": 193106,
+          "archived": 193106,
+          "difference": 0,
+          "equal": true
+        },
+        "metrics": {
+          "train": {
+            "rerun": {
+              "score": 0.9334079462786794,
+              "accuracy": 0.9334079462786794,
+              "cross-entropy": 0.17036147388734568,
+              "roc-auc": 0.987431357223024
+            },
+            "archived": {
+              "score": 0.9334079462786794,
+              "accuracy": 0.9334079462786794,
+              "cross-entropy": 0.17036147388734568,
+              "roc-auc": 0.987431357223024
+            },
+            "equal": true
+          },
+          "val": {
+            "rerun": {
+              "score": 0.8608695652173913,
+              "accuracy": 0.8608695652173913,
+              "cross-entropy": 0.43029272606375446,
+              "roc-auc": 0.9057547956630526
+            },
+            "archived": {
+              "score": 0.8608695652173913,
+              "accuracy": 0.8608695652173913,
+              "cross-entropy": 0.43029272606375446,
+              "roc-auc": 0.9057547956630526
+            },
+            "equal": true
+          },
+          "test": {
+            "rerun": {
+              "score": 0.776536312849162,
+              "accuracy": 0.776536312849162,
+              "cross-entropy": 0.5445260895527824,
+              "roc-auc": 0.8671753607103219
+            },
+            "archived": {
+              "score": 0.776536312849162,
+              "accuracy": 0.776536312849162,
+              "cross-entropy": 0.5445260895527824,
+              "roc-auc": 0.8671753607103219
+            },
+            "equal": true
+          }
+        },
+        "report_fields_excluding_time": {
+          "equal": true,
+          "differing": []
+        },
+        "summary_fields_excluding_time": {
+          "equal": true,
+          "differing": []
+        },
+        "predictions": {
+          "splits": {
+            "train": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                1787
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                1787
+              ],
+              "archived_dtype": "float32"
+            },
+            "val": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                230
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                230
+              ],
+              "archived_dtype": "float32"
+            },
+            "test": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                537
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                537
+              ],
+              "archived_dtype": "float32"
+            }
+          },
+          "all_splits_bitwise_equal": true,
+          "file_bytes_identical": true
+        },
+        "differing_fields": [],
+        "rule": "exact equality, no tolerance: test accuracy (decimal and percentage points), n_parameters, every report/summary top-level field except time, and each prediction array bit-for-bit"
+      },
+      "timing": {
+        "wall_clock_seconds": 10.005948,
+        "archived_wall_clock_seconds": 9.370287,
+        "difference_seconds": 0.635661,
+        "official_report_time": {
+          "rerun": "0:00:06.461396",
+          "archived": "0:00:06.138969",
+          "role": "secondary observation only, never end-to-end timing"
+        },
+        "note": "observation only; not compared for equality and never decides the verdict"
+      },
+      "local_labels_recompute": {
+        "performed": true,
+        "recomputed_accuracy_decimal": {
+          "train": 0.9334079462786794,
+          "val": 0.8608695652173913,
+          "test": 0.776536312849162
+        },
+        "equals_report": true
+      }
+    },
+    {
+      "key": "tabm-seed-0",
+      "method": "tabm",
+      "seed": 0,
+      "status": "valid",
+      "checks_total": 50,
+      "checks_passed": 50,
+      "checks_failed": [],
+      "failures": {},
+      "comparison": {
+        "status": "identical",
+        "test_accuracy": {
+          "rerun_decimal": 0.8063314711359404,
+          "archived_decimal": 0.8063314711359404,
+          "rerun_percent": 80.63314711359403,
+          "archived_percent": 80.63314711359403,
+          "difference_decimal": 0.0,
+          "difference_pp": 0.0,
+          "equal": true
+        },
+        "n_parameters": {
+          "rerun": 896576,
+          "archived": 896576,
+          "difference": 0,
+          "equal": true
+        },
+        "metrics": {
+          "train": {
+            "rerun": {
+              "score": 0.9932848349188584,
+              "accuracy": 0.9932848349188584,
+              "cross-entropy": 0.06929293556536524,
+              "roc-auc": 0.9998171196087863
+            },
+            "archived": {
+              "score": 0.9932848349188584,
+              "accuracy": 0.9932848349188584,
+              "cross-entropy": 0.06929293556536524,
+              "roc-auc": 0.9998171196087863
+            },
+            "equal": true
+          },
+          "val": {
+            "rerun": {
+              "score": 0.8565217391304348,
+              "accuracy": 0.8565217391304348,
+              "cross-entropy": 0.43107973684499507,
+              "roc-auc": 0.9190234286147547
+            },
+            "archived": {
+              "score": 0.8565217391304348,
+              "accuracy": 0.8565217391304348,
+              "cross-entropy": 0.43107973684499507,
+              "roc-auc": 0.9190234286147547
+            },
+            "equal": true
+          },
+          "test": {
+            "rerun": {
+              "score": 0.8063314711359404,
+              "accuracy": 0.8063314711359404,
+              "cross-entropy": 0.5127112241849621,
+              "roc-auc": 0.8860294117647058
+            },
+            "archived": {
+              "score": 0.8063314711359404,
+              "accuracy": 0.8063314711359404,
+              "cross-entropy": 0.5127112241849621,
+              "roc-auc": 0.8860294117647058
+            },
+            "equal": true
+          }
+        },
+        "report_fields_excluding_time": {
+          "equal": true,
+          "differing": []
+        },
+        "summary_fields_excluding_time": {
+          "equal": true,
+          "differing": []
+        },
+        "predictions": {
+          "splits": {
+            "train": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                1787
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                1787
+              ],
+              "archived_dtype": "float32"
+            },
+            "val": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                230
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                230
+              ],
+              "archived_dtype": "float32"
+            },
+            "test": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                537
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                537
+              ],
+              "archived_dtype": "float32"
+            }
+          },
+          "all_splits_bitwise_equal": true,
+          "file_bytes_identical": true
+        },
+        "differing_fields": [],
+        "rule": "exact equality, no tolerance: test accuracy (decimal and percentage points), n_parameters, every report/summary top-level field except time, and each prediction array bit-for-bit"
+      },
+      "timing": {
+        "wall_clock_seconds": 13.804168,
+        "archived_wall_clock_seconds": 13.07828,
+        "difference_seconds": 0.725888,
+        "official_report_time": {
+          "rerun": "0:00:09.634838",
+          "archived": "0:00:09.223854",
+          "role": "secondary observation only, never end-to-end timing"
+        },
+        "note": "observation only; not compared for equality and never decides the verdict"
+      },
+      "local_labels_recompute": {
+        "performed": true,
+        "recomputed_accuracy_decimal": {
+          "train": 0.9932848349188584,
+          "val": 0.8565217391304348,
+          "test": 0.8063314711359404
+        },
+        "equals_report": true
+      }
+    },
+    {
+      "key": "tabm-seed-1",
+      "method": "tabm",
+      "seed": 1,
+      "status": "valid",
+      "checks_total": 50,
+      "checks_passed": 50,
+      "checks_failed": [],
+      "failures": {},
+      "comparison": {
+        "status": "identical",
+        "test_accuracy": {
+          "rerun_decimal": 0.8100558659217877,
+          "archived_decimal": 0.8100558659217877,
+          "rerun_percent": 81.00558659217877,
+          "archived_percent": 81.00558659217877,
+          "difference_decimal": 0.0,
+          "difference_pp": 0.0,
+          "equal": true
+        },
+        "n_parameters": {
+          "rerun": 896576,
+          "archived": 896576,
+          "difference": 0,
+          "equal": true
+        },
+        "metrics": {
+          "train": {
+            "rerun": {
+              "score": 0.9921656407386682,
+              "accuracy": 0.9921656407386682,
+              "cross-entropy": 0.0727196971210866,
+              "roc-auc": 0.9997594997594997
+            },
+            "archived": {
+              "score": 0.9921656407386682,
+              "accuracy": 0.9921656407386682,
+              "cross-entropy": 0.0727196971210866,
+              "roc-auc": 0.9997594997594997
+            },
+            "equal": true
+          },
+          "val": {
+            "rerun": {
+              "score": 0.8521739130434782,
+              "accuracy": 0.8521739130434782,
+              "cross-entropy": 0.4249330673990294,
+              "roc-auc": 0.9160664189855182
+            },
+            "archived": {
+              "score": 0.8521739130434782,
+              "accuracy": 0.8521739130434782,
+              "cross-entropy": 0.4249330673990294,
+              "roc-auc": 0.9160664189855182
+            },
+            "equal": true
+          },
+          "test": {
+            "rerun": {
+              "score": 0.8100558659217877,
+              "accuracy": 0.8100558659217877,
+              "cross-entropy": 0.5006230671436616,
+              "roc-auc": 0.8872502774694783
+            },
+            "archived": {
+              "score": 0.8100558659217877,
+              "accuracy": 0.8100558659217877,
+              "cross-entropy": 0.5006230671436616,
+              "roc-auc": 0.8872502774694783
+            },
+            "equal": true
+          }
+        },
+        "report_fields_excluding_time": {
+          "equal": true,
+          "differing": []
+        },
+        "summary_fields_excluding_time": {
+          "equal": true,
+          "differing": []
+        },
+        "predictions": {
+          "splits": {
+            "train": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                1787
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                1787
+              ],
+              "archived_dtype": "float32"
+            },
+            "val": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                230
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                230
+              ],
+              "archived_dtype": "float32"
+            },
+            "test": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                537
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                537
+              ],
+              "archived_dtype": "float32"
+            }
+          },
+          "all_splits_bitwise_equal": true,
+          "file_bytes_identical": true
+        },
+        "differing_fields": [],
+        "rule": "exact equality, no tolerance: test accuracy (decimal and percentage points), n_parameters, every report/summary top-level field except time, and each prediction array bit-for-bit"
+      },
+      "timing": {
+        "wall_clock_seconds": 15.650069,
+        "archived_wall_clock_seconds": 14.322489,
+        "difference_seconds": 1.32758,
+        "official_report_time": {
+          "rerun": "0:00:11.738290",
+          "archived": "0:00:10.497295",
+          "role": "secondary observation only, never end-to-end timing"
+        },
+        "note": "observation only; not compared for equality and never decides the verdict"
+      },
+      "local_labels_recompute": {
+        "performed": true,
+        "recomputed_accuracy_decimal": {
+          "train": 0.9921656407386682,
+          "val": 0.8521739130434782,
+          "test": 0.8100558659217877
+        },
+        "equals_report": true
+      }
+    },
+    {
+      "key": "tabm-seed-2",
+      "method": "tabm",
+      "seed": 2,
+      "status": "valid",
+      "checks_total": 50,
+      "checks_passed": 50,
+      "checks_failed": [],
+      "failures": {},
+      "comparison": {
+        "status": "identical",
+        "test_accuracy": {
+          "rerun_decimal": 0.8044692737430168,
+          "archived_decimal": 0.8044692737430168,
+          "rerun_percent": 80.44692737430168,
+          "archived_percent": 80.44692737430168,
+          "difference_decimal": 0.0,
+          "difference_pp": 0.0,
+          "equal": true
+        },
+        "n_parameters": {
+          "rerun": 896576,
+          "archived": 896576,
+          "difference": 0,
+          "equal": true
+        },
+        "metrics": {
+          "train": {
+            "rerun": {
+              "score": 0.9932848349188584,
+              "accuracy": 0.9932848349188584,
+              "cross-entropy": 0.06714424821140436,
+              "roc-auc": 0.999848434744268
+            },
+            "archived": {
+              "score": 0.9932848349188584,
+              "accuracy": 0.9932848349188584,
+              "cross-entropy": 0.06714424821140436,
+              "roc-auc": 0.999848434744268
+            },
+            "equal": true
+          },
+          "val": {
+            "rerun": {
+              "score": 0.8652173913043478,
+              "accuracy": 0.8652173913043478,
+              "cross-entropy": 0.40246625129976926,
+              "roc-auc": 0.9236484949579196
+            },
+            "archived": {
+              "score": 0.8652173913043478,
+              "accuracy": 0.8652173913043478,
+              "cross-entropy": 0.40246625129976926,
+              "roc-auc": 0.9236484949579196
+            },
+            "equal": true
+          },
+          "test": {
+            "rerun": {
+              "score": 0.8044692737430168,
+              "accuracy": 0.8044692737430168,
+              "cross-entropy": 0.5074504622221975,
+              "roc-auc": 0.8860571587125415
+            },
+            "archived": {
+              "score": 0.8044692737430168,
+              "accuracy": 0.8044692737430168,
+              "cross-entropy": 0.5074504622221975,
+              "roc-auc": 0.8860571587125415
+            },
+            "equal": true
+          }
+        },
+        "report_fields_excluding_time": {
+          "equal": true,
+          "differing": []
+        },
+        "summary_fields_excluding_time": {
+          "equal": true,
+          "differing": []
+        },
+        "predictions": {
+          "splits": {
+            "train": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                1787
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                1787
+              ],
+              "archived_dtype": "float32"
+            },
+            "val": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                230
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                230
+              ],
+              "archived_dtype": "float32"
+            },
+            "test": {
+              "bitwise_equal": true,
+              "max_abs_difference": 0.0,
+              "rerun_shape": [
+                537
+              ],
+              "rerun_dtype": "float32",
+              "archived_shape": [
+                537
+              ],
+              "archived_dtype": "float32"
+            }
+          },
+          "all_splits_bitwise_equal": true,
+          "file_bytes_identical": true
+        },
+        "differing_fields": [],
+        "rule": "exact equality, no tolerance: test accuracy (decimal and percentage points), n_parameters, every report/summary top-level field except time, and each prediction array bit-for-bit"
+      },
+      "timing": {
+        "wall_clock_seconds": 14.048385,
+        "archived_wall_clock_seconds": 13.302175,
+        "difference_seconds": 0.74621,
+        "official_report_time": {
+          "rerun": "0:00:10.114101",
+          "archived": "0:00:09.450589",
+          "role": "secondary observation only, never end-to-end timing"
+        },
+        "note": "observation only; not compared for equality and never decides the verdict"
+      },
+      "local_labels_recompute": {
+        "performed": true,
+        "recomputed_accuracy_decimal": {
+          "train": 0.9932848349188584,
+          "val": 0.8652173913043478,
+          "test": 0.8044692737430168
+        },
+        "equals_report": true
+      }
+    }
+  ],
+  "differing_runs": [],
+  "timing_observation": {
+    "wall_clock_seconds": {
+      "mlp-seed-0": {
+        "rerun": 8.973884,
+        "archived": 8.514328,
+        "difference": 0.459556
+      },
+      "mlp-seed-1": {
+        "rerun": 14.295483,
+        "archived": 13.155848,
+        "difference": 1.139635
+      },
+      "mlp-seed-2": {
+        "rerun": 10.005948,
+        "archived": 9.370287,
+        "difference": 0.635661
+      },
+      "tabm-seed-0": {
+        "rerun": 13.804168,
+        "archived": 13.07828,
+        "difference": 0.725888
+      },
+      "tabm-seed-1": {
+        "rerun": 15.650069,
+        "archived": 14.322489,
+        "difference": 1.32758
+      },
+      "tabm-seed-2": {
+        "rerun": 14.048385,
+        "archived": 13.302175,
+        "difference": 0.74621
+      }
+    },
+    "official_report_time": {
+      "mlp-seed-0": {
+        "rerun": "0:00:05.595361",
+        "archived": "0:00:05.303210",
+        "role": "secondary observation only, never end-to-end timing"
+      },
+      "mlp-seed-1": {
+        "rerun": "0:00:10.861022",
+        "archived": "0:00:09.889599",
+        "role": "secondary observation only, never end-to-end timing"
+      },
+      "mlp-seed-2": {
+        "rerun": "0:00:06.461396",
+        "archived": "0:00:06.138969",
+        "role": "secondary observation only, never end-to-end timing"
+      },
+      "tabm-seed-0": {
+        "rerun": "0:00:09.634838",
+        "archived": "0:00:09.223854",
+        "role": "secondary observation only, never end-to-end timing"
+      },
+      "tabm-seed-1": {
+        "rerun": "0:00:11.738290",
+        "archived": "0:00:10.497295",
+        "role": "secondary observation only, never end-to-end timing"
+      },
+      "tabm-seed-2": {
+        "rerun": "0:00:10.114101",
+        "archived": "0:00:09.450589",
+        "role": "secondary observation only, never end-to-end timing"
+      }
+    },
+    "rule": "Wall-clock values and the official internal timer are observations only. They are never compared for equality and never decide the verdict. End-to-end timing is the wrapper's record.wall_clock_seconds (perf_counter around Popen...wait), not the official report.time."
+  },
+  "verdict": "一致",
+  "verdict_code": "consistent",
+  "exit_code": 0,
+  "verdict_rule": "exit 0 (consistent) only when all six reruns are technically valid and every compared field is exactly equal to the archived formal result; any invalid run or any numeric/array difference yields exit 1. No tolerance is applied."
+}
