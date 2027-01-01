@@ -1,0 +1,956 @@
+{
+  "kind": "dataforge.formal-analysis",
+  "analysis_version": 1,
+  "generated_by": "python -m dataforge analyze",
+  "scope_zh": "只读汇总 results/formal 的六次正式原始证据；不训练、不新增种子、不改原始证据；不是课程报告正文。",
+  "inputs": {
+    "formal_archive": "results/formal",
+    "manifest": "results/formal/manifest.json",
+    "manifest_sha256": "3ea93c9fd33895219e04a4a131ee38e74ebaed28b83191de36b15763b4fd7192",
+    "verification_record": "results/formal/verification.json",
+    "verification_record_sha256": "f3908056e7c4d07d0d69185ad714b8b6cbdd0e9fc4e1af3d37225370ca26e3ac",
+    "labels_dir": "third_party/tabm/paper/data/classif-num-medium-0-wine",
+    "labels_used": true,
+    "label_warnings": [],
+    "run_files_used": [
+      "report.json",
+      "summary.json",
+      "record.json",
+      "predictions.npz"
+    ]
+  },
+  "protocol": {
+    "dataset": "classif-num-medium-0-wine",
+    "methods": [
+      "mlp",
+      "tabm"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "order": [
+      "mlp-seed-0",
+      "mlp-seed-1",
+      "mlp-seed-2",
+      "tabm-seed-0",
+      "tabm-seed-1",
+      "tabm-seed-2"
+    ],
+    "expected_runs": 6,
+    "primary_metric": "test accuracy on the frozen 537-row test split",
+    "mean": "arithmetic mean over the valid seeds",
+    "sample_std": "sample standard deviation with denominator n-1 (ddof=1)",
+    "range": "max minus min over the valid seeds",
+    "percentage_points": "percentage point = decimal accuracy * 100",
+    "seed_difference": "d_i = Acc_TabM(i) - Acc_MLP(i) in percentage points",
+    "D": "arithmetic mean of d_i over the paired seeds 0, 1, 2",
+    "W": "number of seeds with Acc_TabM(i) > Acc_MLP(i) strictly",
+    "grading_rule_zh": "支持：D≥0.65 且 W≥2；部分支持：D>0 但不满足上条；不支持：证据有效且 D≤0；证据不足：有效运行不齐/协议破坏/关键记录缺失",
+    "D_pp_decision_rounding_decimals": 9,
+    "wall_clock_timer": "time.perf_counter() monotonic; start immediately before Popen, end immediately after wait()",
+    "wall_clock_scope": "official entry process only: interpreter start, imports, data loading, training, validation/early stopping, final evaluation, head selection if any and output writing; excludes installation, download, manual action and post-processing",
+    "wall_clock_primary_source": "record.json wall_clock_seconds",
+    "official_report_time_role": "secondary_corroboration_only; never mixed with or substituted for wall clock",
+    "literature_references_are_separate": true,
+    "significance_test_performed": false
+  },
+  "evidence_validity": {
+    "all_valid": true,
+    "all_six_valid": true,
+    "runs_expected": 6,
+    "runs_checked": 6,
+    "valid_runs": 6,
+    "verification_mode": "archive+labels",
+    "archive_checks_passed": 11,
+    "archive_checks_total": 11,
+    "verification": {
+      "tool": "dataforge verify",
+      "verification_version": 1,
+      "mode": "archive+labels",
+      "manifest": {
+        "path": "results/formal/manifest.json",
+        "sha256": "3ea93c9fd33895219e04a4a131ee38e74ebaed28b83191de36b15763b4fd7192"
+      },
+      "all_valid": true,
+      "all_six_valid": true,
+      "runs_checked": 6,
+      "valid_runs": 6,
+      "archive_checks_passed": 11,
+      "archive_checks_total": 11,
+      "archive_checks_failed": [],
+      "archive_failures": {},
+      "error": null,
+      "runs": [
+        {
+          "key": "mlp-seed-0",
+          "method": "mlp",
+          "seed": 0,
+          "status": "valid",
+          "checks_passed": 70,
+          "checks_total": 70,
+          "checks_failed": [],
+          "failures": {}
+        },
+        {
+          "key": "mlp-seed-1",
+          "method": "mlp",
+          "seed": 1,
+          "status": "valid",
+          "checks_passed": 70,
+          "checks_total": 70,
+          "checks_failed": [],
+          "failures": {}
+        },
+        {
+          "key": "mlp-seed-2",
+          "method": "mlp",
+          "seed": 2,
+          "status": "valid",
+          "checks_passed": 70,
+          "checks_total": 70,
+          "checks_failed": [],
+          "failures": {}
+        },
+        {
+          "key": "tabm-seed-0",
+          "method": "tabm",
+          "seed": 0,
+          "status": "valid",
+          "checks_passed": 70,
+          "checks_total": 70,
+          "checks_failed": [],
+          "failures": {}
+        },
+        {
+          "key": "tabm-seed-1",
+          "method": "tabm",
+          "seed": 1,
+          "status": "valid",
+          "checks_passed": 70,
+          "checks_total": 70,
+          "checks_failed": [],
+          "failures": {}
+        },
+        {
+          "key": "tabm-seed-2",
+          "method": "tabm",
+          "seed": 2,
+          "status": "valid",
+          "checks_passed": 70,
+          "checks_total": 70,
+          "checks_failed": [],
+          "failures": {}
+        }
+      ]
+    },
+    "label_warnings": [],
+    "issues": []
+  },
+  "runs": [
+    {
+      "run_key": "mlp-seed-0",
+      "method": "mlp",
+      "seed": 0,
+      "status": "valid",
+      "issues": [],
+      "test_accuracy_decimal": 0.7932960893854749,
+      "test_accuracy_percent": 79.3296089385475,
+      "correct_test": 426,
+      "test_count": 537,
+      "n_parameters": 193106,
+      "wall_clock_seconds": 8.514328,
+      "official_report_time_secondary": {
+        "string": "0:00:05.303210",
+        "seconds": 5.30321,
+        "role": "secondary_corroboration_only"
+      },
+      "test_confusion_matrix": {
+        "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+        "labels": [
+          0,
+          1
+        ],
+        "rows": "true label",
+        "columns": "predicted label",
+        "matrix_true_rows_pred_cols": [
+          [
+            205,
+            67
+          ],
+          [
+            44,
+            221
+          ]
+        ],
+        "correct": 426,
+        "incorrect": 111,
+        "recomputed_accuracy_decimal": 0.7932960893854749,
+        "reported_accuracy_decimal": 0.7932960893854749,
+        "abs_difference": 0.0,
+        "exact_half_ties": {
+          "count": 0,
+          "indices": [],
+          "labels": []
+        },
+        "note_zh": "逐种子测试混淆矩阵仅作透明性说明，不新增验收线，也不替代准确率；矩阵行=真实标签、列=预测标签，预测标签由归档 float32 概率经 np.round 得到。"
+      }
+    },
+    {
+      "run_key": "mlp-seed-1",
+      "method": "mlp",
+      "seed": 1,
+      "status": "valid",
+      "issues": [],
+      "test_accuracy_decimal": 0.7746741154562383,
+      "test_accuracy_percent": 77.46741154562383,
+      "correct_test": 416,
+      "test_count": 537,
+      "n_parameters": 193106,
+      "wall_clock_seconds": 13.155848,
+      "official_report_time_secondary": {
+        "string": "0:00:09.889599",
+        "seconds": 9.889599,
+        "role": "secondary_corroboration_only"
+      },
+      "test_confusion_matrix": {
+        "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+        "labels": [
+          0,
+          1
+        ],
+        "rows": "true label",
+        "columns": "predicted label",
+        "matrix_true_rows_pred_cols": [
+          [
+            198,
+            74
+          ],
+          [
+            47,
+            218
+          ]
+        ],
+        "correct": 416,
+        "incorrect": 121,
+        "recomputed_accuracy_decimal": 0.7746741154562383,
+        "reported_accuracy_decimal": 0.7746741154562383,
+        "abs_difference": 0.0,
+        "exact_half_ties": {
+          "count": 0,
+          "indices": [],
+          "labels": []
+        },
+        "note_zh": "逐种子测试混淆矩阵仅作透明性说明，不新增验收线，也不替代准确率；矩阵行=真实标签、列=预测标签，预测标签由归档 float32 概率经 np.round 得到。"
+      }
+    },
+    {
+      "run_key": "mlp-seed-2",
+      "method": "mlp",
+      "seed": 2,
+      "status": "valid",
+      "issues": [],
+      "test_accuracy_decimal": 0.776536312849162,
+      "test_accuracy_percent": 77.6536312849162,
+      "correct_test": 417,
+      "test_count": 537,
+      "n_parameters": 193106,
+      "wall_clock_seconds": 9.370287,
+      "official_report_time_secondary": {
+        "string": "0:00:06.138969",
+        "seconds": 6.138969,
+        "role": "secondary_corroboration_only"
+      },
+      "test_confusion_matrix": {
+        "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+        "labels": [
+          0,
+          1
+        ],
+        "rows": "true label",
+        "columns": "predicted label",
+        "matrix_true_rows_pred_cols": [
+          [
+            196,
+            76
+          ],
+          [
+            44,
+            221
+          ]
+        ],
+        "correct": 417,
+        "incorrect": 120,
+        "recomputed_accuracy_decimal": 0.776536312849162,
+        "reported_accuracy_decimal": 0.776536312849162,
+        "abs_difference": 0.0,
+        "exact_half_ties": {
+          "count": 0,
+          "indices": [],
+          "labels": []
+        },
+        "note_zh": "逐种子测试混淆矩阵仅作透明性说明，不新增验收线，也不替代准确率；矩阵行=真实标签、列=预测标签，预测标签由归档 float32 概率经 np.round 得到。"
+      }
+    },
+    {
+      "run_key": "tabm-seed-0",
+      "method": "tabm",
+      "seed": 0,
+      "status": "valid",
+      "issues": [],
+      "test_accuracy_decimal": 0.8063314711359404,
+      "test_accuracy_percent": 80.63314711359403,
+      "correct_test": 433,
+      "test_count": 537,
+      "n_parameters": 896576,
+      "wall_clock_seconds": 13.07828,
+      "official_report_time_secondary": {
+        "string": "0:00:09.223854",
+        "seconds": 9.223854,
+        "role": "secondary_corroboration_only"
+      },
+      "test_confusion_matrix": {
+        "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+        "labels": [
+          0,
+          1
+        ],
+        "rows": "true label",
+        "columns": "predicted label",
+        "matrix_true_rows_pred_cols": [
+          [
+            212,
+            60
+          ],
+          [
+            44,
+            221
+          ]
+        ],
+        "correct": 433,
+        "incorrect": 104,
+        "recomputed_accuracy_decimal": 0.8063314711359404,
+        "reported_accuracy_decimal": 0.8063314711359404,
+        "abs_difference": 0.0,
+        "exact_half_ties": {
+          "count": 0,
+          "indices": [],
+          "labels": []
+        },
+        "note_zh": "逐种子测试混淆矩阵仅作透明性说明，不新增验收线，也不替代准确率；矩阵行=真实标签、列=预测标签，预测标签由归档 float32 概率经 np.round 得到。"
+      }
+    },
+    {
+      "run_key": "tabm-seed-1",
+      "method": "tabm",
+      "seed": 1,
+      "status": "valid",
+      "issues": [],
+      "test_accuracy_decimal": 0.8100558659217877,
+      "test_accuracy_percent": 81.00558659217877,
+      "correct_test": 435,
+      "test_count": 537,
+      "n_parameters": 896576,
+      "wall_clock_seconds": 14.322489,
+      "official_report_time_secondary": {
+        "string": "0:00:10.497295",
+        "seconds": 10.497295,
+        "role": "secondary_corroboration_only"
+      },
+      "test_confusion_matrix": {
+        "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+        "labels": [
+          0,
+          1
+        ],
+        "rows": "true label",
+        "columns": "predicted label",
+        "matrix_true_rows_pred_cols": [
+          [
+            209,
+            63
+          ],
+          [
+            39,
+            226
+          ]
+        ],
+        "correct": 435,
+        "incorrect": 102,
+        "recomputed_accuracy_decimal": 0.8100558659217877,
+        "reported_accuracy_decimal": 0.8100558659217877,
+        "abs_difference": 0.0,
+        "exact_half_ties": {
+          "count": 0,
+          "indices": [],
+          "labels": []
+        },
+        "note_zh": "逐种子测试混淆矩阵仅作透明性说明，不新增验收线，也不替代准确率；矩阵行=真实标签、列=预测标签，预测标签由归档 float32 概率经 np.round 得到。"
+      }
+    },
+    {
+      "run_key": "tabm-seed-2",
+      "method": "tabm",
+      "seed": 2,
+      "status": "valid",
+      "issues": [],
+      "test_accuracy_decimal": 0.8044692737430168,
+      "test_accuracy_percent": 80.44692737430168,
+      "correct_test": 432,
+      "test_count": 537,
+      "n_parameters": 896576,
+      "wall_clock_seconds": 13.302175,
+      "official_report_time_secondary": {
+        "string": "0:00:09.450589",
+        "seconds": 9.450589,
+        "role": "secondary_corroboration_only"
+      },
+      "test_confusion_matrix": {
+        "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+        "labels": [
+          0,
+          1
+        ],
+        "rows": "true label",
+        "columns": "predicted label",
+        "matrix_true_rows_pred_cols": [
+          [
+            207,
+            65
+          ],
+          [
+            40,
+            225
+          ]
+        ],
+        "correct": 432,
+        "incorrect": 105,
+        "recomputed_accuracy_decimal": 0.8044692737430168,
+        "reported_accuracy_decimal": 0.8044692737430168,
+        "abs_difference": 0.0,
+        "exact_half_ties": {
+          "count": 0,
+          "indices": [],
+          "labels": []
+        },
+        "note_zh": "逐种子测试混淆矩阵仅作透明性说明，不新增验收线，也不替代准确率；矩阵行=真实标签、列=预测标签，预测标签由归档 float32 概率经 np.round 得到。"
+      }
+    }
+  ],
+  "methods": {
+    "mlp": {
+      "n_valid_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "test_accuracy": {
+        "decimal": {
+          "n": 3,
+          "values": [
+            0.7932960893854749,
+            0.7746741154562383,
+            0.776536312849162
+          ],
+          "mean": 0.781502172563625,
+          "sample_std": 0.010256183514499298,
+          "min": 0.7746741154562383,
+          "max": 0.7932960893854749,
+          "range": 0.01862197392923659
+        },
+        "percent": {
+          "n": 3,
+          "values": [
+            79.3296089385475,
+            77.46741154562383,
+            77.6536312849162
+          ],
+          "mean": 78.15021725636251,
+          "sample_std": 1.0256183514499317,
+          "min": 77.46741154562383,
+          "max": 79.3296089385475,
+          "range": 1.8621973929236617
+        }
+      },
+      "n_parameters": {
+        "values": [
+          193106,
+          193106,
+          193106
+        ],
+        "consistent": true,
+        "value": 193106,
+        "note_zh": "三次运行一致"
+      },
+      "wall_clock_seconds": {
+        "n": 3,
+        "values": [
+          8.514328,
+          13.155848,
+          9.370287
+        ],
+        "mean": 10.346821,
+        "sample_std": 2.4700487783578287,
+        "min": 8.514328,
+        "max": 13.155848,
+        "range": 4.64152,
+        "median": 9.370287
+      },
+      "official_report_time_secondary": {
+        "values": [
+          "0:00:05.303210",
+          "0:00:09.889599",
+          "0:00:06.138969"
+        ],
+        "seconds": [
+          5.30321,
+          9.889599,
+          6.138969
+        ],
+        "median_seconds": 6.138969,
+        "role": "secondary_corroboration_only",
+        "note_zh": "官方入口内部 report.time，仅作旁证，不是端到端墙钟，不参与主口径倍数或定级。"
+      }
+    },
+    "tabm": {
+      "n_valid_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "test_accuracy": {
+        "decimal": {
+          "n": 3,
+          "values": [
+            0.8063314711359404,
+            0.8100558659217877,
+            0.8044692737430168
+          ],
+          "mean": 0.8069522036002482,
+          "sample_std": 0.002844553504007322,
+          "min": 0.8044692737430168,
+          "max": 0.8100558659217877,
+          "range": 0.005586592178770888
+        },
+        "percent": {
+          "n": 3,
+          "values": [
+            80.63314711359403,
+            81.00558659217877,
+            80.44692737430168
+          ],
+          "mean": 80.69522036002483,
+          "sample_std": 0.2844553504007349,
+          "min": 80.44692737430168,
+          "max": 81.00558659217877,
+          "range": 0.5586592178770928
+        }
+      },
+      "n_parameters": {
+        "values": [
+          896576,
+          896576,
+          896576
+        ],
+        "consistent": true,
+        "value": 896576,
+        "note_zh": "三次运行一致"
+      },
+      "wall_clock_seconds": {
+        "n": 3,
+        "values": [
+          13.07828,
+          14.322489,
+          13.302175
+        ],
+        "mean": 13.567648,
+        "sample_std": 0.6632276714801635,
+        "min": 13.07828,
+        "max": 14.322489,
+        "range": 1.2442089999999997,
+        "median": 13.302175
+      },
+      "official_report_time_secondary": {
+        "values": [
+          "0:00:09.223854",
+          "0:00:10.497295",
+          "0:00:09.450589"
+        ],
+        "seconds": [
+          9.223854,
+          10.497295,
+          9.450589
+        ],
+        "median_seconds": 9.450589,
+        "role": "secondary_corroboration_only",
+        "note_zh": "官方入口内部 report.time，仅作旁证，不是端到端墙钟，不参与主口径倍数或定级。"
+      }
+    }
+  },
+  "comparison": {
+    "seed_differences": [
+      {
+        "seed": 0,
+        "mlp_test_accuracy_decimal": 0.7932960893854749,
+        "tabm_test_accuracy_decimal": 0.8063314711359404,
+        "difference_decimal": 0.01303538175046548,
+        "difference_pp": 1.303538175046548,
+        "tabm_higher": true,
+        "tie": false,
+        "counted_for_grading": true
+      },
+      {
+        "seed": 1,
+        "mlp_test_accuracy_decimal": 0.7746741154562383,
+        "tabm_test_accuracy_decimal": 0.8100558659217877,
+        "difference_decimal": 0.035381750465549366,
+        "difference_pp": 3.5381750465549366,
+        "tabm_higher": true,
+        "tie": false,
+        "counted_for_grading": true
+      },
+      {
+        "seed": 2,
+        "mlp_test_accuracy_decimal": 0.776536312849162,
+        "tabm_test_accuracy_decimal": 0.8044692737430168,
+        "difference_decimal": 0.027932960893854775,
+        "difference_pp": 2.7932960893854775,
+        "tabm_higher": true,
+        "tie": false,
+        "counted_for_grading": true
+      }
+    ],
+    "D_pp": 2.545003103662321,
+    "D_pp_for_decision": 2.545003104,
+    "W": 3,
+    "n_paired_seeds": 3,
+    "n_parameters": {
+      "ratio_tabm_over_mlp": {
+        "numerator": {
+          "method": "tabm",
+          "statistic": "n_parameters",
+          "value": 896576
+        },
+        "denominator": {
+          "method": "mlp",
+          "statistic": "n_parameters",
+          "value": 193106
+        },
+        "ratio": 4.642921504251551,
+        "absolute_difference": 703470.0,
+        "relative_increase_percent": 364.2921504251551
+      },
+      "note_zh": "分子 TabM 参数量 ÷ 分母 MLP 参数量；仅在两边三次均一致时给出。"
+    },
+    "wall_clock": {
+      "primary_basis": "median of the three record.json wall_clock_seconds per method",
+      "median_ratio_tabm_over_mlp": {
+        "numerator": {
+          "method": "tabm",
+          "statistic": "median_of_three_wall_clock_seconds",
+          "value": 13.302175
+        },
+        "denominator": {
+          "method": "mlp",
+          "statistic": "median_of_three_wall_clock_seconds",
+          "value": 9.370287
+        },
+        "ratio": 1.4196123341793054,
+        "absolute_difference": 3.9318880000000007,
+        "relative_increase_percent": 41.96123341793054
+      },
+      "per_seed_paired": [
+        {
+          "seed": 0,
+          "mlp_wall_clock_seconds": 8.514328,
+          "tabm_wall_clock_seconds": 13.07828,
+          "tabm_over_mlp": 1.5360319687002895,
+          "tabm_slower": true,
+          "tabm_faster": false,
+          "tabm_tied": false
+        },
+        {
+          "seed": 1,
+          "mlp_wall_clock_seconds": 13.155848,
+          "tabm_wall_clock_seconds": 14.322489,
+          "tabm_over_mlp": 1.088678510119606,
+          "tabm_slower": true,
+          "tabm_faster": false,
+          "tabm_tied": false
+        },
+        {
+          "seed": 2,
+          "mlp_wall_clock_seconds": 9.370287,
+          "tabm_wall_clock_seconds": 13.302175,
+          "tabm_over_mlp": 1.4196123341793054,
+          "tabm_slower": true,
+          "tabm_faster": false,
+          "tabm_tied": false
+        }
+      ],
+      "note_zh": "主耗时倍数为中位数之比（分子 TabM 中位数 ÷ 分母 MLP 中位数）；逐种子配对倍数仅作描述。"
+    },
+    "official_report_time_secondary": {
+      "role": "secondary_corroboration_only",
+      "median_ratio_tabm_over_mlp": {
+        "numerator": {
+          "method": "tabm",
+          "statistic": "median_report_time_seconds",
+          "value": 9.450589
+        },
+        "denominator": {
+          "method": "mlp",
+          "statistic": "median_report_time_seconds",
+          "value": 6.138969
+        },
+        "ratio": 1.5394423721637949,
+        "absolute_difference": 3.3116200000000005,
+        "relative_increase_percent": 53.944237216379484
+      },
+      "note_zh": "官方 report.time 旁证，不参与主口径耗时倍数与定级。"
+    }
+  },
+  "grading": {
+    "evidence_valid": true,
+    "D_pp_for_decision": 2.545003104,
+    "W": 3,
+    "n_paired_seeds": 3,
+    "thresholds": {
+      "D_pp_min_inclusive": 0.65,
+      "W_min": 2
+    },
+    "grade": "supported",
+    "grade_zh": "支持",
+    "rule_zh": "支持：D ≥ 0.65 个百分点且 W ≥ 2",
+    "uses_seeds": [
+      0,
+      1,
+      2
+    ],
+    "D_pp": 2.545003103662321,
+    "evidence_issues": [],
+    "no_significance_test": true,
+    "auxiliary_metrics_used": false,
+    "new_seeds_added": false,
+    "scope_zh": "仅限本固定划分、本配置、本机条件与种子 0/1/2；不外推到论文其他数据集或主张。"
+  },
+  "tradeoff": {
+    "evidence_valid": true,
+    "accuracy_gain_D_pp": 2.545003103662321,
+    "seeds_tabm_higher_W": 3,
+    "n_paired_seeds": 3,
+    "parameter_ratio_tabm_over_mlp": 4.642921504251551,
+    "wall_clock_median_ratio_tabm_over_mlp": 1.4196123341793054,
+    "seeds_tabm_slower": 3,
+    "seeds_tabm_faster": 0,
+    "seeds_tied": 0,
+    "answer_zh": "在本固定划分、本配置、本机条件与种子 0/1/2 下，TabM 的测试准确率均值比 MLP 高 2.5450 个百分点（D > 0，3/3 个种子更高）；代价是参数量是 MLP 的 4.6429 倍（分子 TabM 896,576 ÷ 分母 MLP 193,106，绝对差 +703,470 个参数，相对 MLP +364.29%）；端到端墙钟中位数为 MLP 的 1.4196 倍（分子 TabM 中位数 13.302175 s ÷ 分母 MLP 中位数 9.370287 s，中位数多 3.931888 s，相对 MLP +41.96%，即 TabM 更慢）；逐种子配对看，TabM 3/3 次更慢、0 次更快、0 次持平。按事先冻结的规则，这一优势（D ≥ 0.65 个百分点且 W ≥ 2）达到实际意义门槛：以准确率为先、且可接受上述参数与耗时开销为前提，可以认为这组三跑中收益抵得上代价；若部署对参数预算或时延有硬约束，代价仍可能不可接受，也不能外推为普遍值得。"
+  },
+  "literature_references": [
+    {
+      "id": "paper_table19_wine_single_model",
+      "label_zh": "论文附录 Table 19（Wine，Single model 列）",
+      "source": "Gorishniy, Kotelnikov, Babenko. TabM: Advancing Tabular Deep Learning with Parameter-Efficient Ensembling. ICLR 2025, Appendix Table 19, wine.",
+      "mlp": {
+        "mean_decimal": 0.7778,
+        "std_as_reported": 0.0153,
+        "reported": "0.7778±0.0153"
+      },
+      "tabm": {
+        "mean_decimal": 0.7943,
+        "std_as_reported": 0.0124,
+        "reported": "0.7943±0.0124"
+      },
+      "is_local_result": false,
+      "note_zh": "原文侧汇总参考；“±”的统计口径按原文，不套用本机 n−1 口径，也不与本机结果混算。"
+    },
+    {
+      "id": "author_same_split_15_seed_old_report",
+      "label_zh": "作者同划分 15 种子旧报告（0 号划分）",
+      "source": "Author repository saved raw reports for split 0 with 15 seeds, as recorded in the project's frozen protocol; not re-read from the author repository by this analysis.",
+      "mlp": {
+        "mean_decimal": 0.790068,
+        "std_as_reported": 0.013063,
+        "reported": "0.790068±0.013063"
+      },
+      "tabm": {
+        "mean_decimal": 0.803104,
+        "std_as_reported": 0.006314,
+        "reported": "0.803104±0.006314"
+      },
+      "is_local_result": false,
+      "note_zh": "原文侧历史参考，不使用本机六次运行；与本机结果分开呈现，不混算、不只挑其中一套。"
+    }
+  ],
+  "confusion_matrices": {
+    "labels_used": true,
+    "labels_source": "third_party/tabm/paper/data/classif-num-medium-0-wine",
+    "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+    "note_zh": "逐种子测试混淆矩阵仅作透明性说明，不新增验收线，也不替代准确率；矩阵行=真实标签、列=预测标签，预测标签由归档 float32 概率经 np.round 得到。",
+    "rows": [
+      {
+        "run_key": "mlp-seed-0",
+        "method": "mlp",
+        "seed": 0,
+        "matrix_true_rows_pred_cols": [
+          [
+            205,
+            67
+          ],
+          [
+            44,
+            221
+          ]
+        ],
+        "correct": 426,
+        "total": 537,
+        "recomputed_accuracy_decimal": 0.7932960893854749,
+        "reported_accuracy_decimal": 0.7932960893854749,
+        "abs_difference": 0.0,
+        "exact_half_ties": {
+          "count": 0,
+          "indices": [],
+          "labels": []
+        }
+      },
+      {
+        "run_key": "mlp-seed-1",
+        "method": "mlp",
+        "seed": 1,
+        "matrix_true_rows_pred_cols": [
+          [
+            198,
+            74
+          ],
+          [
+            47,
+            218
+          ]
+        ],
+        "correct": 416,
+        "total": 537,
+        "recomputed_accuracy_decimal": 0.7746741154562383,
+        "reported_accuracy_decimal": 0.7746741154562383,
+        "abs_difference": 0.0,
+        "exact_half_ties": {
+          "count": 0,
+          "indices": [],
+          "labels": []
+        }
+      },
+      {
+        "run_key": "mlp-seed-2",
+        "method": "mlp",
+        "seed": 2,
+        "matrix_true_rows_pred_cols": [
+          [
+            196,
+            76
+          ],
+          [
+            44,
+            221
+          ]
+        ],
+        "correct": 417,
+        "total": 537,
+        "recomputed_accuracy_decimal": 0.776536312849162,
+        "reported_accuracy_decimal": 0.776536312849162,
+        "abs_difference": 0.0,
+        "exact_half_ties": {
+          "count": 0,
+          "indices": [],
+          "labels": []
+        }
+      },
+      {
+        "run_key": "tabm-seed-0",
+        "method": "tabm",
+        "seed": 0,
+        "matrix_true_rows_pred_cols": [
+          [
+            212,
+            60
+          ],
+          [
+            44,
+            221
+          ]
+        ],
+        "correct": 433,
+        "total": 537,
+        "recomputed_accuracy_decimal": 0.8063314711359404,
+        "reported_accuracy_decimal": 0.8063314711359404,
+        "abs_difference": 0.0,
+        "exact_half_ties": {
+          "count": 0,
+          "indices": [],
+          "labels": []
+        }
+      },
+      {
+        "run_key": "tabm-seed-1",
+        "method": "tabm",
+        "seed": 1,
+        "matrix_true_rows_pred_cols": [
+          [
+            209,
+            63
+          ],
+          [
+            39,
+            226
+          ]
+        ],
+        "correct": 435,
+        "total": 537,
+        "recomputed_accuracy_decimal": 0.8100558659217877,
+        "reported_accuracy_decimal": 0.8100558659217877,
+        "abs_difference": 0.0,
+        "exact_half_ties": {
+          "count": 0,
+          "indices": [],
+          "labels": []
+        }
+      },
+      {
+        "run_key": "tabm-seed-2",
+        "method": "tabm",
+        "seed": 2,
+        "matrix_true_rows_pred_cols": [
+          [
+            207,
+            65
+          ],
+          [
+            40,
+            225
+          ]
+        ],
+        "correct": 432,
+        "total": 537,
+        "recomputed_accuracy_decimal": 0.8044692737430168,
+        "reported_accuracy_decimal": 0.8044692737430168,
+        "abs_difference": 0.0,
+        "exact_half_ties": {
+          "count": 0,
+          "indices": [],
+          "labels": []
+        }
+      }
+    ]
+  },
+  "outputs": [
+    "summary.json",
+    "summary_runs.csv",
+    "summary_methods.csv",
+    "seed_differences.csv",
+    "confusion_matrices.csv",
+    "accuracy_by_seed.png",
+    "cost_comparison.png",
+    "README.md"
+  ]
+}

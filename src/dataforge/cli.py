@@ -9,6 +9,7 @@ from typing import Any
 
 from . import __version__
 from . import constants as c
+from .analyze import run_analysis
 from .archive import build_archive
 from .data import DataPreparationError, prepare_dataset
 from .integrity import write_json
@@ -69,6 +70,57 @@ def _cmd_verify(args: argparse.Namespace) -> int:
         write_json(args.output, report)
     _print_verification(report)
     return 0 if report["all_valid"] else 1
+
+
+def _cmd_analyze(args: argparse.Namespace) -> int:
+    try:
+        summary = run_analysis(
+            root=args.root,
+            labels_dir=args.labels_dir,
+            output_dir=args.output_dir,
+        )
+    except (ValueError, OSError) as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 2
+    validity = summary["evidence_validity"]
+    grading = summary["grading"]
+    comparison = summary["comparison"]
+    output_dir = (
+        args.output_dir if args.output_dir is not None else Path(args.root) / "results" / "analysis"
+    )
+    print(
+        f"Analysis written: {output_dir} ({len(summary['outputs'])} files); "
+        f"evidence {validity['valid_runs']}/{validity['runs_checked']} valid "
+        f"({validity['verification_mode']})"
+    )
+    for method in c.METHODS:
+        block = summary["methods"][method]
+        dec = block["test_accuracy"]["decimal"]
+        pct = block["test_accuracy"]["percent"]
+        label = "MLP" if method == "mlp" else "TabM"
+        if dec["mean"] is None:
+            print(f"  {label}: no valid runs")
+            continue
+        print(
+            f"  {label}: test accuracy mean={dec['mean']:.6f} "
+            f"({pct['mean']:.4f} pp), sample std={dec['sample_std']}, "
+            f"range={dec['range']}"
+        )
+    D_value = comparison["D_pp"]
+    print(
+        f"  D={None if D_value is None else round(D_value, 4)} pp, W={comparison['W']}/3; "
+        f"grade={grading['grade']} ({grading['grade_zh']})"
+    )
+    parameter_ratio = comparison["n_parameters"]["ratio_tabm_over_mlp"]
+    wall_ratio = comparison["wall_clock"]["median_ratio_tabm_over_mlp"]
+    print(
+        "  cost (TabM/MLP): parameters "
+        + ("n/a" if parameter_ratio is None else f"x{parameter_ratio['ratio']:.4f}")
+        + ", median wall clock "
+        + ("n/a" if wall_ratio is None else f"x{wall_ratio['ratio']:.4f}")
+    )
+    print(f"RESULT: {grading['grade_zh']}" + (" (evidence valid)" if validity["all_valid"] else ""))
+    return 0 if validity["all_valid"] else 1
 
 
 def _cmd_provenance(args: argparse.Namespace) -> int:
@@ -171,6 +223,31 @@ def build_parser() -> argparse.ArgumentParser:
         "--output", type=Path, default=None, help="also write the JSON verification report"
     )
     verify.set_defaults(func=_cmd_verify)
+
+    analyze = subparsers.add_parser(
+        "analyze",
+        help=(
+            "read-only analysis of results/formal: summary tables, figures, efficiency cost "
+            "and frozen grading written to results/analysis"
+        ),
+    )
+    _add_common_root(analyze)
+    analyze.add_argument(
+        "--labels-dir",
+        type=Path,
+        default=None,
+        help=(
+            "directory containing frozen Y_train/Y_val/Y_test.npy for label-based verification "
+            "and test confusion matrices (default: use the local prepared dataset when present)"
+        ),
+    )
+    analyze.add_argument(
+        "--output-dir",
+        type=Path,
+        default=None,
+        help="analysis output directory (default: <root>/results/analysis)",
+    )
+    analyze.set_defaults(func=_cmd_analyze)
 
     provenance = subparsers.add_parser(
         "check-provenance", help="check frozen upstream files, configs and requirements.lock.txt"

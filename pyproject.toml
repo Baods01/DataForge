@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dataforge"
 version = "0.1.0"
-description = "Read-only evidence verification and fixed-entry runner for the TabM Wine comparison."
+description = "Read-only verification, analysis and fixed-entry runner for the TabM Wine comparison."
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "DataForge contributors" }]
 # The training environment is provisioned separately from requirements.lock.txt;
 # this project metadata only covers the small verification/runner toolkit.
-dependencies = ["numpy>=1.26"]
+dependencies = ["numpy>=1.26", "matplotlib>=3.8"]
 
 [project.scripts]
 dataforge = "dataforge.cli:main"
