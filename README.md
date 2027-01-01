@@ -55,7 +55,9 @@ python -m dataforge verify
 
 ## 来源与许可
 
-上游 TabM 代码与官方配置来自 <https://github.com/yandex-research/tabm> 的固定提交 `b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c`（Apache-2.0，未修改）；数据来自 TabM 官方 `data.tar` 中的 `classif-num-medium-0-wine`（原始 Wine 来源 UCI Wine Quality，CC BY 4.0；转换版为 OpenML 44091 v8），不入 Git。项目原创代码的许可证尚未选择。完整来源、归属、许可与数据署名见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+项目原创部分（`src/dataforge/`、`tests/` 和本项目自行撰写的文档等）采用 MIT 许可证，版权行为 `Copyright (c) 2026 DataForge contributors`，全文见根目录 [`LICENSE`](LICENSE)。MIT 不覆盖上游 TabM 代码、六份官方配置、第三方依赖和数据，它们沿用各自许可与署名，详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+
+上游 TabM 代码与官方配置来自 <https://github.com/yandex-research/tabm> 的固定提交 `b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c`（Apache-2.0，未修改）；数据来自 TabM 官方 `data.tar` 中的 `classif-num-medium-0-wine`（原始 Wine 来源 UCI Wine Quality，CC BY 4.0；转换版为 OpenML 44091 v8），不入 Git。完整来源、归属、许可与数据署名见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 
 ## 文档索引
 

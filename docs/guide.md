@@ -287,6 +287,7 @@ pytest -q
 ```text
 DataForge/
 ├── README.md                       入口：项目是什么、三条阅读路线与最短核验路径
+├── LICENSE                         项目原创部分的 MIT 许可证（不覆盖上游代码、官方配置、依赖与数据）
 ├── THIRD_PARTY_NOTICES.md          上游代码、配置、数据来源与许可说明
 ├── pyproject.toml                  项目元数据、src 布局、Ruff、pytest
 ├── requirements.lock.txt           现有训练环境的 48 行版本记录（原样）
@@ -346,9 +347,8 @@ DataForge/
 4. **TabM 官方 head-selection 是辅助产物**：`seed-*-best-head-evaluation` 与 `seed-*-greedy-heads-evaluation` 目录不进入 `results/formal/`，manifest 的 `auxiliary` 仅登记其相对位置、heads 和耗时，不归档、不纳入主结果，也不做分析；复跑时它们在本地输出根下自动生成，同样不纳入主结果。普通单头 MLP 按官方条件不产生这些目录。
 5. **上游只纳入固定提交的最小可运行子集**（9 个文件，见 `third_party/tabm/PROVENANCE.json`），不是完整上游仓库；没有上游历史 `exp`、其他实验、Notebook、工具脚本、数据或锁文件副本。`pixi.toml` 只作为官方入口的目录断言标记原样保留，本项目不执行 Pixi。
 6. **环境偏差存在，锁文件不是安装脚本**：现有训练环境是 Windows 11 + Python 3.12.4 + torch 2.2.0+cu118 + NVIDIA GeForce RTX 4060 Laptop GPU 8 GB；上游 Pixi 声明不同。`requirements.lock.txt` 是现有环境的版本记录，不是全新安装验证过的脚本。
-7. **项目原创代码许可尚未定稿**：根目录刻意没有 `LICENSE`，见 §7。
-8. **分析结论只覆盖本缩小实验**：`results/analysis/` 的定级只用种子 0、1、2 的三次配对结果，只限本固定划分、本配置、本机条件；不做显著性检验，不用辅助指标改级，不把结果扩大为对论文其他数据集或全部效率主张的判断。两套原文参考（论文附录 Table 19 与作者同划分 15 种子旧报告）单列且不是本机结果，不混算。本地 Wine 标签不入 Git；没有标签时 `analyze` 仍可只用归档记录生成准确率、效率与定级证据包，但逐种子测试混淆矩阵留空，产物与已提交完整版不同。
-9. **复跑记录不是原始正式证据**：`results/repro/` 只说明这次在已有环境的复跑与归档一致（以及计时观测），不替换原六次归档，不用于改写等级。每次重跑的墙钟甚至末位数值都可能不同；核验按精确相等判定并如实列出差异，不做事后挑选或容差修饰。仓库里没有复跑输出与日志，干净副本不能现场执行 `verify-rerun`（会报缺失），只能读已保存的核验记录。
+7. **分析结论只覆盖本缩小实验**：`results/analysis/` 的定级只用种子 0、1、2 的三次配对结果，只限本固定划分、本配置、本机条件；不做显著性检验，不用辅助指标改级，不把结果扩大为对论文其他数据集或全部效率主张的判断。两套原文参考（论文附录 Table 19 与作者同划分 15 种子旧报告）单列且不是本机结果，不混算。本地 Wine 标签不入 Git；没有标签时 `analyze` 仍可只用归档记录生成准确率、效率与定级证据包，但逐种子测试混淆矩阵留空，产物与已提交完整版不同。
+8. **复跑记录不是原始正式证据**：`results/repro/` 只说明这次在已有环境的复跑与归档一致（以及计时观测），不替换原六次归档，不用于改写等级。每次重跑的墙钟甚至末位数值都可能不同；核验按精确相等判定并如实列出差异，不做事后挑选或容差修饰。仓库里没有复跑输出与日志，干净副本不能现场执行 `verify-rerun`（会报缺失），只能读已保存的核验记录。
 
 ## 7. 文档与来源、许可索引
 
@@ -364,4 +364,4 @@ DataForge/
 - **TabM 代码、官方配置**：来源于 <https://github.com/yandex-research/tabm> 的固定提交 `b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c`，Apache-2.0。`third_party/tabm/` 下 9 个文件与上游逐字节一致、未修改；完整上游许可证原文见 [`third_party/tabm/LICENSE`](../third_party/tabm/LICENSE)。`configs/*.toml` 的六份正式配置是该提交官方文件的字节一致副本；冒烟配置是项目另存的非正式派生文件。DataForge 不是 TabM 的作者，也不把上游代码或配置说成原创。
 - **数据**：TabM 官方 `data.tar`（<https://huggingface.co/datasets/rototoHF/tabm-data>）；Wine 原始来源为 UCI Wine Quality（CC BY 4.0），本数据是 Grinsztajn 等人的转换版（OpenML 44091 v8），不是本项目自制。数据不入 Git，使用时保留来源署名。
 - **依赖**：训练依赖及其版本见 `requirements.lock.txt`；各第三方包适用其各自许可证，这里不重新授权。
-- **项目原创代码**：`src/dataforge/`、`tests/` 及项目自有文档的许可证**尚未选择**，留待项目负责人定稿；目前不创建根 `LICENSE`，也不以任何方式声称原创部分已采用某个许可证。这一待定不影响 `third_party/` 下 Apache-2.0 代码和上游数据的既有许可。
+- **项目原创部分**：`src/dataforge/`、`tests/` 及项目自行撰写的文档等采用 **MIT License**，版权行为 `Copyright (c) 2026 DataForge contributors`，全文见根目录 [`LICENSE`](../LICENSE)。MIT 只覆盖项目原创部分，不覆盖 `third_party/tabm/` 下 Apache-2.0 上游代码、六份官方配置、第三方依赖或 Wine 数据；它们仍按各自许可与署名要求使用，详见 [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) §4。

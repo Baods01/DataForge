@@ -1,6 +1,6 @@
 # 第三方来源与许可说明
 
-本文件说明 DataForge 仓库中来自上游的代码、配置和数据的来源、许可与归属。它不是项目原创代码的许可证；项目原创部分的许可尚未选择（见文末）。
+本文件说明 DataForge 仓库中来自上游的代码、配置和数据的来源、许可与归属。它不是项目原创部分的许可证：项目原创部分采用 MIT（见根目录 [`LICENSE`](LICENSE)），该许可不覆盖本文件列出的上游代码、官方配置、第三方依赖和数据；它们各自沿用原有许可与署名（见文末第 4 节）。
 
 ## 1. TabM 官方代码（未修改的固定子集）
 
@@ -53,6 +53,15 @@ DataForge 没有修改任何官方 Python 文件，也没有插入模型或训�
 
 开发与核验用的 Ruff、pytest、NumPy、matplotlib 由系统提供，未安装进训练环境。
 
-## 4. 项目原创代码的许可（待用户决定）
+## 4. 项目原创部分的 MIT 许可及其边界
 
-`src/dataforge/`、`tests/`、项目自有 README/说明及其他非上游内容的许可证**尚未选择**。目前不创建根目录 `LICENSE`，也不在任何文件中声称原创部分已采用特定许可证。这一待定只涉及项目原创内容，不改变 `third_party/tabm/` 下 Apache-2.0 上游代码、六份官方配置和上游数据的既有许可与署名要求。
+DataForge 原创部分——`src/dataforge/` 下的包装、核验、分析与数据准备代码，`tests/` 下的测试，以及本项目自行撰写的 README、指南、说明和文档等——采用 **MIT License**，版权行为 `Copyright (c) 2026 DataForge contributors`。完整许可全文见根目录 [`LICENSE`](LICENSE)。
+
+MIT 许可**只覆盖上述项目原创部分**，不重新许可也不覆盖：
+
+- `third_party/tabm/` 下的上游代码及随附的上游 `LICENSE` 原文，继续适用 Apache License 2.0，版权归上游作者及其贡献者所有；
+- `configs/` 下的六份官方正式配置，作为上游文件继续适用 Apache License 2.0；`configs/smoke/mlp-seed-0-1epoch.toml` 是本项目从官方配置派生的非正式冒烟配置（派生关系见 §1.2），不是上游原文件，上游原配置的许可与署名要求不因该派生而改变；
+- `requirements.lock.txt` 所列的第三方依赖，各自适用其许可证，本仓库不重新分发或重新许可这些包；
+- Wine 数据及其官方划分文件，仍按原始来源署名（UCI Wine Quality，CC BY 4.0；转换版 OpenML 44091 v8；经 TabM 官方 `data.tar` 分发），DataForge 不对数据主张所有权或另行授权，数据也不在本仓库中分发。
+
+因此，再分发或引用本仓库时请分别遵守：原创部分按 MIT；`third_party/tabm/` 与六份官方配置按 Apache-2.0（保留上游版权与许可声明）；使用数据时保留原始来源署名与许可说明。
