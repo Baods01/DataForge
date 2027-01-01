@@ -1,5 +1,6 @@
 # Private developer documents are versioned by their own local Git repository.
 _docs/
+.work/
 
 # Python environments and caches
 .venv/
