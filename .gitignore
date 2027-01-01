@@ -2,14 +2,21 @@
 _docs/
 .work/
 
+# Agent team coordination state
+.agent-teams/
+
 # Python environments and caches
 .venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+pytest-cache-files-*/
 .ruff_cache/
 .coverage
 htmlcov/
+build/
+dist/
+*.egg-info/
 
 # Local secrets and editor settings
 .env
@@ -23,3 +30,11 @@ data/processed/
 *.pt
 *.pth
 *.ckpt
+
+# Local runtime inputs and outputs under the fixed upstream working tree:
+# the Wine dataset, its official cache and any local experiment outputs are
+# never committed. The tracked upstream subset is listed in
+# third_party/tabm/PROVENANCE.json.
+third_party/tabm/paper/data/
+third_party/tabm/paper/cache/
+third_party/tabm/paper/exp/

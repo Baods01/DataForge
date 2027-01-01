@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dataforge"
+version = "0.1.0"
+description = "Read-only evidence verification and fixed-entry runner for the TabM Wine comparison."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "DataForge contributors" }]
+# The training environment is provisioned separately from requirements.lock.txt;
+# this project metadata only covers the small verification/runner toolkit.
+dependencies = ["numpy>=1.26"]
+
+[project.scripts]
+dataforge = "dataforge.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["dataforge*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [
+    "third_party",
+    "results",
+    "configs",
+    "_docs",
+    ".work",
+    ".venv",
+    ".agent-teams",
+    "pytest-cache-files-*",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra -p no:cacheprovider"

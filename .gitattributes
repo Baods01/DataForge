@@ -1,0 +1,7 @@
+# Frozen inputs and archived raw evidence must stay byte-identical after checkout.
+# Git must not perform CRLF/LF normalization on these paths.
+results/formal/** -text
+configs/** -text
+third_party/** -text
+requirements.lock.txt -text
+

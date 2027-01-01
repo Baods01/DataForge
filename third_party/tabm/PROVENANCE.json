@@ -1,0 +1,52 @@
+{
+  "kind": "dataforge.upstream-subset-provenance",
+  "upstream": {
+    "repository": "https://github.com/yandex-research/tabm",
+    "commit": "b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c",
+    "license": "Apache-2.0",
+    "archive_url": "https://codeload.github.com/yandex-research/tabm/tar.gz/b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c",
+    "archive_sha256": "d829ff1c0754bb54ca94bd0e3561d5702a15137b0483fb10026a02af0a9a45b2",
+    "archive_bytes": 9941269
+  },
+  "selection": "Only the unmodified files required by the official paper/bin/model.py entry for the fixed Wine reproduction: the Apache-2.0 LICENSE, the paper/pixi.toml working-directory marker, paper/bin/model.py and the six paper/lib modules it imports. No notebooks, historical exp outputs, caches, data or unrelated dataset experiments are included.",
+  "unmodified": true,
+  "files": {
+    "LICENSE": {
+      "bytes": 11340,
+      "sha256": "24330ebf083bc17c1db833b0109ef6ffc9019449330e9e4ec9797c061185c7a6"
+    },
+    "paper/pixi.toml": {
+      "bytes": 1695,
+      "sha256": "67068254af7946cf4916569ccf10f1a82abf1c02e5328d9920413d486afd0727"
+    },
+    "paper/bin/model.py": {
+      "bytes": 29596,
+      "sha256": "81144b9f520d3e57d9c5b3a8b0dfb1f800191d57dee229148fe88211df15dd19"
+    },
+    "paper/lib/__init__.py": {
+      "bytes": 110,
+      "sha256": "72ca7dccf1acfad78771f9f0b7e9c90406873ee537c48bfb1d4c13952cc9c37c"
+    },
+    "paper/lib/data.py": {
+      "bytes": 13276,
+      "sha256": "1eb8e21beb82919883723fc7af5e89b105409b54fc63eb9f0fb06899ce5e05de"
+    },
+    "paper/lib/deep.py": {
+      "bytes": 14520,
+      "sha256": "3ce61b09a60a7762c4f338d467bc2f0ace679d6c5bcaa5f78a2bcf60ae4f91d8"
+    },
+    "paper/lib/env.py": {
+      "bytes": 525,
+      "sha256": "72ac14111e18a29762dda6c630e77d46e6eda520f93fc117837a1e072ba0841d"
+    },
+    "paper/lib/metrics.py": {
+      "bytes": 2226,
+      "sha256": "4e6a656dc4c2af8119120ef32e8072b44d9985be16d250e0f151c2681ae896da"
+    },
+    "paper/lib/util.py": {
+      "bytes": 16686,
+      "sha256": "ac7b4e0f7d02b13f4b4bc285bf224a2e5930bc21bb74ac285e628abe1bffda75"
+    }
+  },
+  "unexpected_python_files": []
+}

@@ -1,0 +1,153 @@
+====================================================================================================
+[>>>] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 2027-01-02 03:35:45.241246
+====================================================================================================
+
+{'seed': 2,
+ 'batch_size': 32,
+ 'patience': 16,
+ 'n_epochs': -1,
+ 'gradient_clipping_norm': 1.0,
+ 'amp': True,
+ 'data': {'cache': True, 'path': 'data/classif-num-medium-0-wine', 'num_policy': 'noisy-quantile'},
+ 'optimizer': {'type': 'AdamW', 'lr': 0.00299601027530377, 'weight_decay': 0.00012536723112106937},
+ 'model': {'arch_type': 'tabm',
+           'k': 32,
+           'share_training_batches': False,
+           'backbone': {'type': 'MLP', 'n_blocks': 4, 'd_block': 480, 'dropout': 0.0}}}
+
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:00.000643
+(val) 0.787 (test) 0.745 (loss) 0.56060
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:00.432599
+(val) 0.813 (test) 0.778 (loss) 0.49959
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:00.710241
+(val) 0.817 (test) 0.784 (loss) 0.47211
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:00.984594
+(val) 0.813 (test) 0.775 (loss) 0.44764
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:01.247557
+(val) 0.813 (test) 0.786 (loss) 0.42583
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:01.503581
+(val) 0.809 (test) 0.791 (loss) 0.40363
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:01.754596
+(val) 0.817 (test) 0.786 (loss) 0.38022
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:02.010201
+(val) 0.830 (test) 0.790 (loss) 0.35630
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:02.286702
+(val) 0.817 (test) 0.790 (loss) 0.32885
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:02.555605
+(val) 0.830 (test) 0.793 (loss) 0.30323
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:02.817762
+(val) 0.857 (test) 0.797 (loss) 0.28008
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:03.092850
+(val) 0.843 (test) 0.791 (loss) 0.25111
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:03.356831
+(val) 0.852 (test) 0.801 (loss) 0.23031
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:03.611650
+(val) 0.857 (test) 0.806 (loss) 0.20625
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:03.870952
+(val) 0.839 (test) 0.803 (loss) 0.19119
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:04.128563
+(val) 0.839 (test) 0.803 (loss) 0.16462
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:04.376163
+(val) 0.839 (test) 0.819 (loss) 0.14601
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:04.620653
+(val) 0.852 (test) 0.808 (loss) 0.13337
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:04.873111
+(val) 0.852 (test) 0.806 (loss) 0.13885
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:05.124700
+(val) 0.865 (test) 0.804 (loss) 0.12200
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:05.387314
+(val) 0.835 (test) 0.814 (loss) 0.10936
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:05.648529
+(val) 0.839 (test) 0.803 (loss) 0.10513
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:05.899868
+(val) 0.848 (test) 0.808 (loss) 0.09039
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:06.155376
+(val) 0.843 (test) 0.804 (loss) 0.08571
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:06.416996
+(val) 0.848 (test) 0.819 (loss) 0.07944
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:06.663981
+(val) 0.843 (test) 0.803 (loss) 0.07654
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:06.922564
+(val) 0.852 (test) 0.810 (loss) 0.07074
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:07.175157
+(val) 0.852 (test) 0.810 (loss) 0.07291
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:07.430388
+(val) 0.839 (test) 0.793 (loss) 0.07336
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:07.687756
+(val) 0.839 (test) 0.806 (loss) 0.07216
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:07.938720
+(val) 0.835 (test) 0.803 (loss) 0.06497
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:08.185180
+(val) 0.848 (test) 0.801 (loss) 0.06081
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:08.431047
+(val) 0.839 (test) 0.810 (loss) 0.05384
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:08.678342
+(val) 0.848 (test) 0.804 (loss) 0.05194
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:08.935949
+(val) 0.852 (test) 0.804 (loss) 0.06105
+
+[...] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 0:00:09.193582
+(val) 0.848 (test) 0.810 (loss) 0.05527
+
+
+====================================================================================================
+[<<<] exp\dataforge-formal-v1\tabm\seed-2-best-head-evaluation\0 | 2027-01-02 03:35:55.599702
+====================================================================================================
+
+
+====================================================================================================
+[<<<] exp\dataforge-formal-v1\tabm\seed-2-greedy-heads-evaluation\0 | 2027-01-02 03:35:55.940095
+====================================================================================================
+
+{'function': 'bin\\model.main',
+ 'gpus': ['NVIDIA GeForce RTX 4060 Laptop GPU'],
+ 'n_parameters': 896576,
+ 'scores': {'train': 0.9932848349188584,
+            'val': 0.8652173913043478,
+            'test': 0.8044692737430168},
+ 'time': '0:00:09.450589'}
+
+====================================================================================================
+[<<<] exp\dataforge-formal-v1\tabm\seed-2-evaluation\0 | 2027-01-02 03:35:55.942492
+====================================================================================================

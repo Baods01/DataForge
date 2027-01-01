@@ -1,0 +1,132 @@
+{
+    "function": "bin\\model.main",
+    "gpus": [
+        "NVIDIA GeForce RTX 4060 Laptop GPU"
+    ],
+    "config": {
+        "seed": 0,
+        "batch_size": 32,
+        "patience": 16,
+        "n_epochs": -1,
+        "gradient_clipping_norm": 1.0,
+        "amp": true,
+        "data": {
+            "cache": true,
+            "path": "data/classif-num-medium-0-wine",
+            "num_policy": "noisy-quantile"
+        },
+        "optimizer": {
+            "type": "AdamW",
+            "lr": 0.0007774571493369261,
+            "weight_decay": 0.0005833337380590904
+        },
+        "model": {
+            "arch_type": "plain",
+            "backbone": {
+                "type": "MLP",
+                "n_blocks": 2,
+                "d_block": 432,
+                "dropout": 0.0
+            }
+        }
+    },
+    "n_parameters": 193106,
+    "prediction_type": "probs",
+    "epoch_size": 56,
+    "best_step": 1064,
+    "metrics": {
+        "train": {
+            "0": {
+                "precision": 0.922543352601156,
+                "recall": 0.890625,
+                "f1-score": 0.9063032367972743,
+                "support": 896.0
+            },
+            "1": {
+                "precision": 0.8937093275488069,
+                "recall": 0.9248035914702581,
+                "f1-score": 0.9089906232763376,
+                "support": 891.0
+            },
+            "accuracy": 0.9076664801343033,
+            "macro avg": {
+                "precision": 0.9081263400749815,
+                "recall": 0.9077142957351291,
+                "f1-score": 0.907646930036806,
+                "support": 1787.0
+            },
+            "weighted avg": {
+                "precision": 0.9081666786662691,
+                "recall": 0.9076664801343033,
+                "f1-score": 0.9076431704026717,
+                "support": 1787.0
+            },
+            "cross-entropy": 0.22910656665725895,
+            "roc-auc": 0.9695203523328523,
+            "score": 0.9076664801343033
+        },
+        "val": {
+            "0": {
+                "precision": 0.8347826086956521,
+                "recall": 0.8807339449541285,
+                "f1-score": 0.857142857142857,
+                "support": 109.0
+            },
+            "1": {
+                "precision": 0.8869565217391304,
+                "recall": 0.8429752066115702,
+                "f1-score": 0.8644067796610169,
+                "support": 121.0
+            },
+            "accuracy": 0.8608695652173913,
+            "macro avg": {
+                "precision": 0.8608695652173912,
+                "recall": 0.8618545757828493,
+                "f1-score": 0.8607748184019369,
+                "support": 230.0
+            },
+            "weighted avg": {
+                "precision": 0.8622306238185254,
+                "recall": 0.8608695652173913,
+                "f1-score": 0.8609643120328455,
+                "support": 230.0
+            },
+            "cross-entropy": 0.42871052425693307,
+            "roc-auc": 0.9125786640382136,
+            "score": 0.8608695652173913
+        },
+        "test": {
+            "0": {
+                "precision": 0.8232931726907631,
+                "recall": 0.7536764705882353,
+                "f1-score": 0.7869481765834933,
+                "support": 272.0
+            },
+            "1": {
+                "precision": 0.7673611111111112,
+                "recall": 0.8339622641509434,
+                "f1-score": 0.7992766726943943,
+                "support": 265.0
+            },
+            "accuracy": 0.7932960893854749,
+            "macro avg": {
+                "precision": 0.7953271419009371,
+                "recall": 0.7938193673695894,
+                "f1-score": 0.7931124246389438,
+                "support": 537.0
+            },
+            "weighted avg": {
+                "precision": 0.7956916897883277,
+                "recall": 0.7932960893854749,
+                "f1-score": 0.7930320713123364,
+                "support": 537.0
+            },
+            "cross-entropy": 0.5314689199039517,
+            "roc-auc": 0.8649972253052164,
+            "score": 0.7932960893854749
+        }
+    },
+    "time": "0:00:05.303210",
+    "chunk_size": null,
+    "eval_batch_size": 32768
+}

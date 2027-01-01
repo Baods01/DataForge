@@ -1,0 +1,13 @@
+{
+    "function": "bin\\model.main",
+    "gpus": [
+        "NVIDIA GeForce RTX 4060 Laptop GPU"
+    ],
+    "n_parameters": 193106,
+    "scores": {
+        "train": 0.9076664801343033,
+        "val": 0.8608695652173913,
+        "test": 0.7932960893854749
+    },
+    "time": "0:00:05.303210"
+}

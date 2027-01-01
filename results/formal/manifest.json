@@ -1,0 +1,1096 @@
+{
+  "manifest_version": 1,
+  "kind": "dataforge.formal-archive",
+  "purpose": "Raw per-run evidence archive for the six formal runs: repository-relative pointers, hashes, timing and verification records only; no cross-method comparison, no grading and no analysis.",
+  "upstream": {
+    "repository": "https://github.com/yandex-research/tabm",
+    "commit": "b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c",
+    "license": "Apache-2.0",
+    "archive_url": "https://codeload.github.com/yandex-research/tabm/tar.gz/b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c",
+    "archive_sha256": "d829ff1c0754bb54ca94bd0e3561d5702a15137b0483fb10026a02af0a9a45b2",
+    "archive_bytes": 9941269,
+    "model_py_sha256": "81144b9f520d3e57d9c5b3a8b0dfb1f800191d57dee229148fe88211df15dd19"
+  },
+  "order": [
+    "mlp-seed-0",
+    "mlp-seed-1",
+    "mlp-seed-2",
+    "tabm-seed-0",
+    "tabm-seed-1",
+    "tabm-seed-2"
+  ],
+  "planned_runs": 6,
+  "protocol": {
+    "dataset": "classif-num-medium-0-wine",
+    "methods": [
+      "mlp",
+      "tabm"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "binary_positive_rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+    "wall_clock_timer": "time.perf_counter() monotonic; start immediately before Popen, end immediately after wait()",
+    "wall_clock_scope": "official entry process only: interpreter start, imports, data loading, training, validation/early stopping, final evaluation, head selection if any and output writing; excludes installation, download, manual action and post-processing",
+    "splits": {
+      "train": {
+        "rows": 1787,
+        "class_counts": [
+          896,
+          891
+        ]
+      },
+      "val": {
+        "rows": 230,
+        "class_counts": [
+          109,
+          121
+        ]
+      },
+      "test": {
+        "rows": 537,
+        "class_counts": [
+          272,
+          265
+        ]
+      }
+    }
+  },
+  "frozen": {
+    "requirements_lock": {
+      "path": "requirements.lock.txt",
+      "bytes": 900,
+      "lines": 48,
+      "sha256_raw": "69024649fb8d42a06567f5b472e932e77a25282da9559850718dd859ba2fc29c",
+      "sha256_lf": "da1ea76d8098ae931d1c3224253d06c91a9f6312122bd86c7377322c5560f78a"
+    },
+    "dataset": {
+      "name": "classif-num-medium-0-wine",
+      "source_archive": {
+        "filename": "data.tar",
+        "bytes": 1034147840,
+        "sha256": "d8038250c20a83f241bab822c32b71c622c032b8c25559e9ab26caeafca5385d",
+        "url": "https://huggingface.co/datasets/rototoHF/tabm-data"
+      },
+      "files": {
+        "info.json": {
+          "bytes": 205,
+          "sha256": "6bd37594be9612f1d73c2749b63a382fe0529288b930d6c26fd3650ab9658cc0"
+        },
+        "READY": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "X_num_test.npy": {
+          "bytes": 23756,
+          "sha256": "eeb6803a8ce7e2e6d3a03e7a3eb73f494ab5c08701366d7dc7943cbb36c7db4c"
+        },
+        "X_num_train.npy": {
+          "bytes": 78756,
+          "sha256": "6592832ba5b21a14daa21bc6d2d2a900d33477da8848aca0af492c6d19b921ff"
+        },
+        "X_num_val.npy": {
+          "bytes": 10248,
+          "sha256": "40624cf98568cd7162550b23471764c2381421acd01e35be40f7eceb2b47b681"
+        },
+        "Y_test.npy": {
+          "bytes": 4424,
+          "sha256": "ecea83e25ad3cba15e22f231b83465830a4b48346de48ded3de95bde500a6b04"
+        },
+        "Y_train.npy": {
+          "bytes": 14424,
+          "sha256": "89b42dfdcfc8b8b34fd5a42d09c6b279827d960c92aa27c3602023ba615e8817"
+        },
+        "Y_val.npy": {
+          "bytes": 1968,
+          "sha256": "0fa2bb1a6346356a68b6ad4def8902bca309d86f7699c4d223b7933780ab4548"
+        }
+      },
+      "cache": {
+        "filename": "build_dataset__classif-num-medium-0-wine__ab1828c895a3404e62f53860d501bb2a.pickle",
+        "bytes": 153993,
+        "sha256": "0efda28400c67c6d5d63c031998538bf96c92d5f0b8c4df0e10e3524e6725565"
+      }
+    },
+    "preflight": {
+      "source_path": ".work/formal/preflight.json",
+      "sha256": "28f7873fa78874e8337e928ae9f6a70b9292764f1b434c9733b3b3314a542b68"
+    },
+    "runtime": {
+      "python_version": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26100-SP0",
+      "torch": "2.2.0+cu118",
+      "torch_cuda": "11.8",
+      "cuda_available": true,
+      "device_names": [
+        "NVIDIA GeForce RTX 4060 Laptop GPU"
+      ],
+      "bf16_supported": true
+    }
+  },
+  "runs": [
+    {
+      "key": "mlp-seed-0",
+      "method": "mlp",
+      "seed": 0,
+      "order_index": 0,
+      "exit_code": 0,
+      "config": {
+        "path": "configs/mlp-seed-0.toml",
+        "sha256": "e1dd83d9121a546159a1762fb9defc5513fc2be8ea926539ccd86c08b0bc46a0",
+        "bytes": 377,
+        "upstream_path": "paper/exp/mlp/why/classif-num-medium-0-wine/0-evaluation/0.toml"
+      },
+      "raw_files": {
+        "report.json": {
+          "path": "results/formal/runs/mlp-seed-0/report.json",
+          "bytes": 4340,
+          "sha256": "2760ae862a0e108d1f52774a9504904185308c6895cb0308bd7d13745528f87f"
+        },
+        "summary.json": {
+          "path": "results/formal/runs/mlp-seed-0/summary.json",
+          "bytes": 303,
+          "sha256": "26c8b44eb10860d977b2c0ba494bd226e2751de68cbdb4c4dc9e57080db2baff"
+        },
+        "predictions.npz": {
+          "path": "results/formal/runs/mlp-seed-0/predictions.npz",
+          "bytes": 10958,
+          "sha256": "aaf3b7668c4370b4e40ba9b4bb0f5453d322263b5cce209cfc46c045f958ac0c"
+        },
+        "stdout.log": {
+          "path": "results/formal/runs/mlp-seed-0/stdout.log",
+          "bytes": 5448,
+          "sha256": "cd5f017367d47b64b646b27900e45ac3da2af3fa161314e6ac84e35f4a2b7d44"
+        },
+        "stderr.log": {
+          "path": "results/formal/runs/mlp-seed-0/stderr.log",
+          "bytes": 8365,
+          "sha256": "af55f2660547326629fc2d9521af931ef47f02302e207ae19e0ba84c395473a9"
+        }
+      },
+      "records": {
+        "record": {
+          "path": "results/formal/runs/mlp-seed-0/record.json",
+          "bytes": 4847,
+          "sha256": "4dee7155ff1cfb35d7acdd7e55788a999f0786aa1fbdb617c915920392164575"
+        }
+      },
+      "timing": {
+        "timer": "time.perf_counter() monotonic; start immediately before Popen, end immediately after wait()",
+        "wall_clock_seconds": 8.514328,
+        "wall_clock_perf_start": 9348.194892,
+        "wall_clock_perf_end": 9356.70922,
+        "wall_start": "2027-01-02T03:33:10.169677+08:00",
+        "wall_end": "2027-01-02T03:33:18.684623+08:00",
+        "official_timer": "0:00:05.303210",
+        "official_timer_seconds": 5.30321
+      },
+      "summary": {
+        "function": "bin\\model.main",
+        "scores": {
+          "train": 0.9076664801343033,
+          "val": 0.8608695652173913,
+          "test": 0.7932960893854749
+        },
+        "n_parameters": 193106,
+        "gpus": [
+          "NVIDIA GeForce RTX 4060 Laptop GPU"
+        ],
+        "time": "0:00:05.303210"
+      },
+      "training": {
+        "epoch_size": 56,
+        "best_step": 1064,
+        "best_epoch": 19,
+        "epochs_run": 35,
+        "final_step": 1960,
+        "early_stopping_patience": 16,
+        "early_stopping_bad_updates": 16
+      },
+      "recomputed_accuracy": {
+        "train": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.9076664801343033,
+          "reported_score": 0.9076664801343033,
+          "abs_diff": 0.0,
+          "correct_count": 1622,
+          "class_zero_count": 896,
+          "class_one_count": 891,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        },
+        "val": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.8608695652173913,
+          "reported_score": 0.8608695652173913,
+          "abs_diff": 0.0,
+          "correct_count": 198,
+          "class_zero_count": 109,
+          "class_one_count": 121,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        },
+        "test": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.7932960893854749,
+          "reported_score": 0.7932960893854749,
+          "abs_diff": 0.0,
+          "correct_count": 426,
+          "class_zero_count": 272,
+          "class_one_count": 265,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        }
+      },
+      "site": {
+        "status": "valid",
+        "checks_total": 97,
+        "checks_failed": [],
+        "record_path": ".work/formal/runs/mlp-seed-0/record.json",
+        "record_sha256": "8d4a58ac94bae57d9daab6facc721e1ff782ee7c0b3db53b504547e74b0a65c5",
+        "verify_path": ".work/formal/runs/mlp-seed-0/verify.json",
+        "verify_sha256": "b4868f20e6dcee67f896e7845afb157817a831a235f61886ab814f3e428527d2",
+        "output_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/mlp/seed-0-evaluation/0",
+        "excluded_artifacts": {
+          "checkpoint.pt": {
+            "bytes": 2396514,
+            "sha256": "94a251929fe0909c47976ebc4841816144c15c87e67e435e2b55cf380cefc438"
+          },
+          "DONE": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "tensorboard_event_files": 4
+      }
+    },
+    {
+      "key": "mlp-seed-1",
+      "method": "mlp",
+      "seed": 1,
+      "order_index": 1,
+      "exit_code": 0,
+      "config": {
+        "path": "configs/mlp-seed-1.toml",
+        "sha256": "255aaaad3fef2626c98a8b76c94ad08d3b72ad92e88648d1b13825839f6af4df",
+        "bytes": 377,
+        "upstream_path": "paper/exp/mlp/why/classif-num-medium-0-wine/0-evaluation/1.toml"
+      },
+      "raw_files": {
+        "report.json": {
+          "path": "results/formal/runs/mlp-seed-1/report.json",
+          "bytes": 4323,
+          "sha256": "45d3cd496517570fe65bec83ba0e81308703eca1ab315a45eb0a27ab2f0aa113"
+        },
+        "summary.json": {
+          "path": "results/formal/runs/mlp-seed-1/summary.json",
+          "bytes": 303,
+          "sha256": "70bdf1f7c9f485fd96b0704d2330182145cd0ceb9462d751d3c7c3ba2ed5c777"
+        },
+        "predictions.npz": {
+          "path": "results/formal/runs/mlp-seed-1/predictions.npz",
+          "bytes": 10958,
+          "sha256": "7bcdb736a3cb923009edf9edd0d06247aa8d8c6251d1ee79a857aa03147e5f82"
+        },
+        "stdout.log": {
+          "path": "results/formal/runs/mlp-seed-1/stdout.log",
+          "bytes": 8377,
+          "sha256": "6e028c0a96e78838d5919f2439feb0d045c95dd989e9cfe966354b0575b90dfa"
+        },
+        "stderr.log": {
+          "path": "results/formal/runs/mlp-seed-1/stderr.log",
+          "bytes": 14382,
+          "sha256": "ef02498b899500326a60be4d0c9c0253f00764f9faffe4ee2dc37330f09a6854"
+        }
+      },
+      "records": {
+        "record": {
+          "path": "results/formal/runs/mlp-seed-1/record.json",
+          "bytes": 4642,
+          "sha256": "6b75ead4ad792bb678062b079a51aa7a342bcc75bd9ce90dd81f5e674f5315d1"
+        }
+      },
+      "timing": {
+        "timer": "time.perf_counter() monotonic; start immediately before Popen, end immediately after wait()",
+        "wall_clock_seconds": 13.155848,
+        "wall_clock_perf_start": 9409.5475001,
+        "wall_clock_perf_end": 9422.7033478,
+        "wall_start": "2027-01-02T03:34:11.522137+08:00",
+        "wall_end": "2027-01-02T03:34:24.678090+08:00",
+        "official_timer": "0:00:09.889599",
+        "official_timer_seconds": 9.889599
+      },
+      "summary": {
+        "function": "bin\\model.main",
+        "scores": {
+          "train": 0.9916060436485731,
+          "val": 0.8695652173913043,
+          "test": 0.7746741154562383
+        },
+        "n_parameters": 193106,
+        "gpus": [
+          "NVIDIA GeForce RTX 4060 Laptop GPU"
+        ],
+        "time": "0:00:09.889599"
+      },
+      "training": {
+        "epoch_size": 56,
+        "best_step": 2464,
+        "best_epoch": 44,
+        "epochs_run": 60,
+        "final_step": 3360,
+        "early_stopping_patience": 16,
+        "early_stopping_bad_updates": 16
+      },
+      "recomputed_accuracy": {
+        "train": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.9916060436485731,
+          "reported_score": 0.9916060436485731,
+          "abs_diff": 0.0,
+          "correct_count": 1772,
+          "class_zero_count": 896,
+          "class_one_count": 891,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        },
+        "val": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.8695652173913043,
+          "reported_score": 0.8695652173913043,
+          "abs_diff": 0.0,
+          "correct_count": 200,
+          "class_zero_count": 109,
+          "class_one_count": 121,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        },
+        "test": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.7746741154562383,
+          "reported_score": 0.7746741154562383,
+          "abs_diff": 0.0,
+          "correct_count": 416,
+          "class_zero_count": 272,
+          "class_one_count": 265,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        }
+      },
+      "site": {
+        "status": "valid",
+        "checks_total": 97,
+        "checks_failed": [],
+        "record_path": ".work/formal/runs/mlp-seed-1/record.json",
+        "record_sha256": "fb77ec740ac5c3b6103b5473b46ea15a1cbaec782526a96a3cfc801a8264f3b3",
+        "verify_path": ".work/formal/runs/mlp-seed-1/verify.json",
+        "verify_sha256": "6338ed6e7005fd2b399fb826323eefde76576df1d69657abcab30c00364e1dcb",
+        "output_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/mlp/seed-1-evaluation/0",
+        "excluded_artifacts": {
+          "checkpoint.pt": {
+            "bytes": 2435426,
+            "sha256": "94bf01de09a633f075c05884c158f4d6cdfc252cffd09252d0d81a52d4bf7064"
+          },
+          "DONE": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "tensorboard_event_files": 24
+      }
+    },
+    {
+      "key": "mlp-seed-2",
+      "method": "mlp",
+      "seed": 2,
+      "order_index": 2,
+      "exit_code": 0,
+      "config": {
+        "path": "configs/mlp-seed-2.toml",
+        "sha256": "de27bc29a60a1a69511c1f73eef4ca1a0939ec943ed8c579e77e2146ce9ef508",
+        "bytes": 377,
+        "upstream_path": "paper/exp/mlp/why/classif-num-medium-0-wine/0-evaluation/2.toml"
+      },
+      "raw_files": {
+        "report.json": {
+          "path": "results/formal/runs/mlp-seed-2/report.json",
+          "bytes": 4340,
+          "sha256": "10fd8a6f42338d24b8d7816bb8abd7ab85517befb5086280ccc93d9013c4a37a"
+        },
+        "summary.json": {
+          "path": "results/formal/runs/mlp-seed-2/summary.json",
+          "bytes": 302,
+          "sha256": "89a8346fdff190926cb4093cb6be2e2b835fe7d7ad867461845167a4948a830d"
+        },
+        "predictions.npz": {
+          "path": "results/formal/runs/mlp-seed-2/predictions.npz",
+          "bytes": 10958,
+          "sha256": "1a0f9515ff69995435dbbf22c047789d058305bb1339762f46a40b2088ad3c98"
+        },
+        "stdout.log": {
+          "path": "results/formal/runs/mlp-seed-2/stdout.log",
+          "bytes": 6049,
+          "sha256": "348c81fba6d278bad451f3bdda9c1a7ccf56edcdd6b2459aeb7d3f0e2ca238f8"
+        },
+        "stderr.log": {
+          "path": "results/formal/runs/mlp-seed-2/stderr.log",
+          "bytes": 9534,
+          "sha256": "aea982f122df85f6868d203190a6190e2f0f7c1046fce6ea65e05a77aa0d10cb"
+        }
+      },
+      "records": {
+        "record": {
+          "path": "results/formal/runs/mlp-seed-2/record.json",
+          "bytes": 4640,
+          "sha256": "a26ac1ed9cd4b565a9a12cdd587f51e0ba09444651425dd2bb0103f37f6b589b"
+        }
+      },
+      "timing": {
+        "timer": "time.perf_counter() monotonic; start immediately before Popen, end immediately after wait()",
+        "wall_clock_seconds": 9.370287,
+        "wall_clock_perf_start": 9427.3532728,
+        "wall_clock_perf_end": 9436.7235593,
+        "wall_start": "2027-01-02T03:34:29.328390+08:00",
+        "wall_end": "2027-01-02T03:34:38.698820+08:00",
+        "official_timer": "0:00:06.138969",
+        "official_timer_seconds": 6.138969
+      },
+      "summary": {
+        "function": "bin\\model.main",
+        "scores": {
+          "train": 0.9334079462786794,
+          "val": 0.8608695652173913,
+          "test": 0.776536312849162
+        },
+        "n_parameters": 193106,
+        "gpus": [
+          "NVIDIA GeForce RTX 4060 Laptop GPU"
+        ],
+        "time": "0:00:06.138969"
+      },
+      "training": {
+        "epoch_size": 56,
+        "best_step": 1344,
+        "best_epoch": 24,
+        "epochs_run": 40,
+        "final_step": 2240,
+        "early_stopping_patience": 16,
+        "early_stopping_bad_updates": 16
+      },
+      "recomputed_accuracy": {
+        "train": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.9334079462786794,
+          "reported_score": 0.9334079462786794,
+          "abs_diff": 0.0,
+          "correct_count": 1668,
+          "class_zero_count": 896,
+          "class_one_count": 891,
+          "exact_half_ties": {
+            "count": 1,
+            "indices": [
+              825
+            ],
+            "labels": [
+              0
+            ]
+          }
+        },
+        "val": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.8608695652173913,
+          "reported_score": 0.8608695652173913,
+          "abs_diff": 0.0,
+          "correct_count": 198,
+          "class_zero_count": 109,
+          "class_one_count": 121,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        },
+        "test": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.776536312849162,
+          "reported_score": 0.776536312849162,
+          "abs_diff": 0.0,
+          "correct_count": 417,
+          "class_zero_count": 272,
+          "class_one_count": 265,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        }
+      },
+      "site": {
+        "status": "valid",
+        "checks_total": 97,
+        "checks_failed": [],
+        "record_path": ".work/formal/runs/mlp-seed-2/record.json",
+        "record_sha256": "74754cf1a41344c17575ff4e674ad68c7ecd805a6bd2f4540f0cbe0f143f4fd0",
+        "verify_path": ".work/formal/runs/mlp-seed-2/verify.json",
+        "verify_sha256": "f99e02284802b142112ceaa7ea75362e662af594ef8f21d09fdcc7f903a4960c",
+        "output_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/mlp/seed-2-evaluation/0",
+        "excluded_artifacts": {
+          "checkpoint.pt": {
+            "bytes": 2404450,
+            "sha256": "bd5d541b54eacedba9b40695cd232d8cc219418b794c478104e5e99b7a93ca78"
+          },
+          "DONE": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "tensorboard_event_files": 4
+      }
+    },
+    {
+      "key": "tabm-seed-0",
+      "method": "tabm",
+      "seed": 0,
+      "order_index": 3,
+      "exit_code": 0,
+      "config": {
+        "path": "configs/tabm-seed-0.toml",
+        "sha256": "e58c0ee1279c39e415d3fc53dba8f65d67159e6af7b82f15fdc03ef547618fa5",
+        "bytes": 413,
+        "upstream_path": "paper/exp/tabm/why/classif-num-medium-0-wine/0-evaluation/0.toml"
+      },
+      "raw_files": {
+        "report.json": {
+          "path": "results/formal/runs/tabm-seed-0/report.json",
+          "bytes": 4407,
+          "sha256": "d55ffde324883d825d2c567259c7402f2d2e153939c736ec7d9fe1bc89ab8bfc"
+        },
+        "summary.json": {
+          "path": "results/formal/runs/tabm-seed-0/summary.json",
+          "bytes": 303,
+          "sha256": "b69c2441d7611b35c5ef530246aa1d754980ae8f4e1580b1343005a911a0b4a6"
+        },
+        "predictions.npz": {
+          "path": "results/formal/runs/tabm-seed-0/predictions.npz",
+          "bytes": 10958,
+          "sha256": "e14518da100d93e4041ed016b6a8c167a4e30c8ee8994c11d7293e710f6335f6"
+        },
+        "stdout.log": {
+          "path": "results/formal/runs/tabm-seed-0/stdout.log",
+          "bytes": 6239,
+          "sha256": "315471731ce092d9edd940564027ffb348515e33f3adc0f57c0b79fea3c78f34"
+        },
+        "stderr.log": {
+          "path": "results/formal/runs/tabm-seed-0/stderr.log",
+          "bytes": 11169,
+          "sha256": "b3d903d63e413136848a537b35a94167988521ab47b0fefd9feb3576e7b0f883"
+        }
+      },
+      "records": {
+        "record": {
+          "path": "results/formal/runs/tabm-seed-0/record.json",
+          "bytes": 5045,
+          "sha256": "d6aa1bea61423f5b430cbf13f2f59fe27def008a356c74855f22356a0e534c4f"
+        }
+      },
+      "timing": {
+        "timer": "time.perf_counter() monotonic; start immediately before Popen, end immediately after wait()",
+        "wall_clock_seconds": 13.07828,
+        "wall_clock_perf_start": 9461.8322018,
+        "wall_clock_perf_end": 9474.9104822,
+        "wall_start": "2027-01-02T03:35:03.807377+08:00",
+        "wall_end": "2027-01-02T03:35:16.885961+08:00",
+        "official_timer": "0:00:09.223854",
+        "official_timer_seconds": 9.223854
+      },
+      "summary": {
+        "function": "bin\\model.main",
+        "scores": {
+          "train": 0.9932848349188584,
+          "val": 0.8565217391304348,
+          "test": 0.8063314711359404
+        },
+        "n_parameters": 896576,
+        "gpus": [
+          "NVIDIA GeForce RTX 4060 Laptop GPU"
+        ],
+        "time": "0:00:09.223854"
+      },
+      "training": {
+        "epoch_size": 56,
+        "best_step": 1064,
+        "best_epoch": 19,
+        "epochs_run": 35,
+        "final_step": 1960,
+        "early_stopping_patience": 16,
+        "early_stopping_bad_updates": 16
+      },
+      "recomputed_accuracy": {
+        "train": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.9932848349188584,
+          "reported_score": 0.9932848349188584,
+          "abs_diff": 0.0,
+          "correct_count": 1775,
+          "class_zero_count": 896,
+          "class_one_count": 891,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        },
+        "val": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.8565217391304348,
+          "reported_score": 0.8565217391304348,
+          "abs_diff": 0.0,
+          "correct_count": 197,
+          "class_zero_count": 109,
+          "class_one_count": 121,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        },
+        "test": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.8063314711359404,
+          "reported_score": 0.8063314711359404,
+          "abs_diff": 0.0,
+          "correct_count": 433,
+          "class_zero_count": 272,
+          "class_one_count": 265,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        }
+      },
+      "site": {
+        "status": "valid",
+        "checks_total": 97,
+        "checks_failed": [],
+        "record_path": ".work/formal/runs/tabm-seed-0/record.json",
+        "record_sha256": "58f6dc366627595211f1d4bb5acfaaa71445ad444feda1deae44af3ba1bb8514",
+        "verify_path": ".work/formal/runs/tabm-seed-0/verify.json",
+        "verify_sha256": "c4d478b49cbd3826c435d02f3e830717569bf62f55b20547b47605730a172eb5",
+        "output_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/tabm/seed-0-evaluation/0",
+        "excluded_artifacts": {
+          "checkpoint.pt": {
+            "bytes": 10852450,
+            "sha256": "6f1a1cb90978c2099168106e188bd8f533ad0b6ce9d3864512365ef6771539ee"
+          },
+          "DONE": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "tensorboard_event_files": 4
+      }
+    },
+    {
+      "key": "tabm-seed-1",
+      "method": "tabm",
+      "seed": 1,
+      "order_index": 4,
+      "exit_code": 0,
+      "config": {
+        "path": "configs/tabm-seed-1.toml",
+        "sha256": "7dfc3120ef43583bae1974f756dcd2f382be0083840348c2c13e9e7b0a60aa9c",
+        "bytes": 413,
+        "upstream_path": "paper/exp/tabm/why/classif-num-medium-0-wine/0-evaluation/1.toml"
+      },
+      "raw_files": {
+        "report.json": {
+          "path": "results/formal/runs/tabm-seed-1/report.json",
+          "bytes": 4386,
+          "sha256": "4509b29190f4fd5e0342d69904827d7f47890de0c67454091e42aa263bddd0b8"
+        },
+        "summary.json": {
+          "path": "results/formal/runs/tabm-seed-1/summary.json",
+          "bytes": 303,
+          "sha256": "077a2c8c2f696fc1134142d1b8e349cf34df00d822bf73424ae5bb17ae6e8e79"
+        },
+        "predictions.npz": {
+          "path": "results/formal/runs/tabm-seed-1/predictions.npz",
+          "bytes": 10958,
+          "sha256": "eea1b910758262654d99e322e6efa9edadd5a1b2d01b66f11bb07e815dea0380"
+        },
+        "stdout.log": {
+          "path": "results/formal/runs/tabm-seed-1/stdout.log",
+          "bytes": 6239,
+          "sha256": "e1bfd777c4e33b088ac4ee186da9b8f11fa997e3fb0e904580438c94f2386848"
+        },
+        "stderr.log": {
+          "path": "results/formal/runs/tabm-seed-1/stderr.log",
+          "bytes": 11521,
+          "sha256": "a97ba85e23d16b9b4eeb6b0fceaa03e09841fe64eead5f0619df02853cdd11db"
+        }
+      },
+      "records": {
+        "record": {
+          "path": "results/formal/runs/tabm-seed-1/record.json",
+          "bytes": 4938,
+          "sha256": "e37954f1998abe4547f286f1094b5e7a459daa97afbf3193cadab79df78a10c1"
+        }
+      },
+      "timing": {
+        "timer": "time.perf_counter() monotonic; start immediately before Popen, end immediately after wait()",
+        "wall_clock_seconds": 14.322489,
+        "wall_clock_perf_start": 9482.3931043,
+        "wall_clock_perf_end": 9496.7155934,
+        "wall_start": "2027-01-02T03:35:24.367953+08:00",
+        "wall_end": "2027-01-02T03:35:38.690305+08:00",
+        "official_timer": "0:00:10.497295",
+        "official_timer_seconds": 10.497295
+      },
+      "summary": {
+        "function": "bin\\model.main",
+        "scores": {
+          "train": 0.9921656407386682,
+          "val": 0.8521739130434782,
+          "test": 0.8100558659217877
+        },
+        "n_parameters": 896576,
+        "gpus": [
+          "NVIDIA GeForce RTX 4060 Laptop GPU"
+        ],
+        "time": "0:00:10.497295"
+      },
+      "training": {
+        "epoch_size": 56,
+        "best_step": 1064,
+        "best_epoch": 19,
+        "epochs_run": 35,
+        "final_step": 1960,
+        "early_stopping_patience": 16,
+        "early_stopping_bad_updates": 16
+      },
+      "recomputed_accuracy": {
+        "train": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.9921656407386682,
+          "reported_score": 0.9921656407386682,
+          "abs_diff": 0.0,
+          "correct_count": 1773,
+          "class_zero_count": 896,
+          "class_one_count": 891,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        },
+        "val": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.8521739130434782,
+          "reported_score": 0.8521739130434782,
+          "abs_diff": 0.0,
+          "correct_count": 196,
+          "class_zero_count": 109,
+          "class_one_count": 121,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        },
+        "test": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.8100558659217877,
+          "reported_score": 0.8100558659217877,
+          "abs_diff": 0.0,
+          "correct_count": 435,
+          "class_zero_count": 272,
+          "class_one_count": 265,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        }
+      },
+      "site": {
+        "status": "valid",
+        "checks_total": 97,
+        "checks_failed": [],
+        "record_path": ".work/formal/runs/tabm-seed-1/record.json",
+        "record_sha256": "644d60392f713ffbbcd780d1393df943f3260aa39b29dad30e0e408c3eedfad9",
+        "verify_path": ".work/formal/runs/tabm-seed-1/verify.json",
+        "verify_sha256": "12be2a6c00cbc9006bc499d87e810b94ed3149dcbe64a0f3dbc7119ce2e56b56",
+        "output_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/tabm/seed-1-evaluation/0",
+        "excluded_artifacts": {
+          "checkpoint.pt": {
+            "bytes": 10852514,
+            "sha256": "8ff343fb79cc3ae5f5bcd652ddae4994f91b4ab6331498b878e3f5593eee489e"
+          },
+          "DONE": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "tensorboard_event_files": 60
+      }
+    },
+    {
+      "key": "tabm-seed-2",
+      "method": "tabm",
+      "seed": 2,
+      "order_index": 5,
+      "exit_code": 0,
+      "config": {
+        "path": "configs/tabm-seed-2.toml",
+        "sha256": "97b3097c2de1f815c6b09fa040e2f36e4dce4a076df14f3f6726fbde5edb2fea",
+        "bytes": 413,
+        "upstream_path": "paper/exp/tabm/why/classif-num-medium-0-wine/0-evaluation/2.toml"
+      },
+      "raw_files": {
+        "report.json": {
+          "path": "results/formal/runs/tabm-seed-2/report.json",
+          "bytes": 4417,
+          "sha256": "ed78d88e475e400725fc9240bac8c68b676d0c9e2791b6a2848922a30a9710b3"
+        },
+        "summary.json": {
+          "path": "results/formal/runs/tabm-seed-2/summary.json",
+          "bytes": 303,
+          "sha256": "abf0fc84319818a3ff6615a9c2f4e81365d45e424d2a01b9c25f75b0732a473c"
+        },
+        "predictions.npz": {
+          "path": "results/formal/runs/tabm-seed-2/predictions.npz",
+          "bytes": 10958,
+          "sha256": "5dcd623b846ee7a3c501337ba068a9311384fffc026addee5378b814c9e3d9d9"
+        },
+        "stdout.log": {
+          "path": "results/formal/runs/tabm-seed-2/stdout.log",
+          "bytes": 6301,
+          "sha256": "492d9654e6220699468160cbbc1ad4f484bf938684fac86463c1d4119fff4e58"
+        },
+        "stderr.log": {
+          "path": "results/formal/runs/tabm-seed-2/stderr.log",
+          "bytes": 11485,
+          "sha256": "e4ec8b4459bf2883c3e48720cde29a88d7989d6d6ef1bbb75db4e5adb226ba26"
+        }
+      },
+      "records": {
+        "record": {
+          "path": "results/formal/runs/tabm-seed-2/record.json",
+          "bytes": 4937,
+          "sha256": "9f55ca3dbfad8c190b4f0d6cb9676753888869735b8bb077e09863a30a9c57a3"
+        }
+      },
+      "timing": {
+        "timer": "time.perf_counter() monotonic; start immediately before Popen, end immediately after wait()",
+        "wall_clock_seconds": 13.302175,
+        "wall_clock_perf_start": 9501.185918,
+        "wall_clock_perf_end": 9514.4880934,
+        "wall_start": "2027-01-02T03:35:43.161019+08:00",
+        "wall_end": "2027-01-02T03:35:56.462615+08:00",
+        "official_timer": "0:00:09.450589",
+        "official_timer_seconds": 9.450589
+      },
+      "summary": {
+        "function": "bin\\model.main",
+        "scores": {
+          "train": 0.9932848349188584,
+          "val": 0.8652173913043478,
+          "test": 0.8044692737430168
+        },
+        "n_parameters": 896576,
+        "gpus": [
+          "NVIDIA GeForce RTX 4060 Laptop GPU"
+        ],
+        "time": "0:00:09.450589"
+      },
+      "training": {
+        "epoch_size": 56,
+        "best_step": 1120,
+        "best_epoch": 20,
+        "epochs_run": 36,
+        "final_step": 2016,
+        "early_stopping_patience": 16,
+        "early_stopping_bad_updates": 16
+      },
+      "recomputed_accuracy": {
+        "train": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.9932848349188584,
+          "reported_score": 0.9932848349188584,
+          "abs_diff": 0.0,
+          "correct_count": 1775,
+          "class_zero_count": 896,
+          "class_one_count": 891,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        },
+        "val": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.8652173913043478,
+          "reported_score": 0.8652173913043478,
+          "abs_diff": 0.0,
+          "correct_count": 199,
+          "class_zero_count": 109,
+          "class_one_count": 121,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        },
+        "test": {
+          "rule": "official lib/metrics.py: labels = np.round(probs) on the saved float32 probabilities; exact 0.5 rounds to class 0 (banker's rounding)",
+          "recomputed": 0.8044692737430168,
+          "reported_score": 0.8044692737430168,
+          "abs_diff": 0.0,
+          "correct_count": 432,
+          "class_zero_count": 272,
+          "class_one_count": 265,
+          "exact_half_ties": {
+            "count": 0,
+            "indices": [],
+            "labels": []
+          }
+        }
+      },
+      "site": {
+        "status": "valid",
+        "checks_total": 97,
+        "checks_failed": [],
+        "record_path": ".work/formal/runs/tabm-seed-2/record.json",
+        "record_sha256": "70ec82e4f7e27f5eca8c9627a1be9e4df342e5f707e9b748df0298005ea4de2b",
+        "verify_path": ".work/formal/runs/tabm-seed-2/verify.json",
+        "verify_sha256": "6e9ad14798805e4c8c8d1abbe634263e4b9ab4edac1272b657c81a1851e27fff",
+        "output_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/tabm/seed-2-evaluation/0",
+        "excluded_artifacts": {
+          "checkpoint.pt": {
+            "bytes": 10854178,
+            "sha256": "0263b2206411451637214edecaed62ced66ea1850ad5ad89cb78dae673f75045"
+          },
+          "DONE": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "tensorboard_event_files": 4
+      }
+    }
+  ],
+  "auxiliary": {
+    "note": "TabM head-selection outputs are automatic official auxiliary products. They stay only in the original working site, are not archived here and are not used as main results. Plain single-head MLP skips the official head-selection branch.",
+    "included_in_main_results": false,
+    "items": [
+      {
+        "run_key": "tabm-seed-0",
+        "kind": "best-head",
+        "site_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/tabm/seed-0-best-head-evaluation/0",
+        "archived": false,
+        "report_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/tabm/seed-0-best-head-evaluation/0/report.json",
+        "report_bytes": 4487,
+        "report_sha256": "2dfaabaad74f4eb79b452bd94dbbe3543cc463de2c5bfcf975e4a5865a0c92b5",
+        "heads": [
+          4
+        ],
+        "head_selection_time": "0:00:00.108463"
+      },
+      {
+        "run_key": "tabm-seed-0",
+        "kind": "greedy-heads",
+        "site_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/tabm/seed-0-greedy-heads-evaluation/0",
+        "archived": false,
+        "report_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/tabm/seed-0-greedy-heads-evaluation/0/report.json",
+        "report_bytes": 4516,
+        "report_sha256": "fa4e810035c426efc169aa96a8a508e490dabe1a22a272c66c40f9a55da525ed",
+        "heads": [
+          4,
+          8,
+          5,
+          5
+        ],
+        "head_selection_time": "0:00:00.548432"
+      },
+      {
+        "run_key": "tabm-seed-1",
+        "kind": "best-head",
+        "site_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/tabm/seed-1-best-head-evaluation/0",
+        "archived": false,
+        "report_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/tabm/seed-1-best-head-evaluation/0/report.json",
+        "report_bytes": 4474,
+        "report_sha256": "9b9154432fbb8fea092acabf5eb6052546998ab810ebc2c00c002d12fdcdde06",
+        "heads": [
+          0
+        ],
+        "head_selection_time": "0:00:00.105983"
+      },
+      {
+        "run_key": "tabm-seed-1",
+        "kind": "greedy-heads",
+        "site_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/tabm/seed-1-greedy-heads-evaluation/0",
+        "archived": false,
+        "report_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/tabm/seed-1-greedy-heads-evaluation/0/report.json",
+        "report_bytes": 4521,
+        "report_sha256": "1c025af7d825c904502eb9c89ca72ce83b9dbed9ff2985d96b673195f41abdaa",
+        "heads": [
+          0,
+          12,
+          11
+        ],
+        "head_selection_time": "0:00:00.455453"
+      },
+      {
+        "run_key": "tabm-seed-2",
+        "kind": "best-head",
+        "site_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/tabm/seed-2-best-head-evaluation/0",
+        "archived": false,
+        "report_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/tabm/seed-2-best-head-evaluation/0/report.json",
+        "report_bytes": 4498,
+        "report_sha256": "8ebedbbe0412130d7531c9b6ccb763540f4d09bad6345df50f1c6f6813eab605",
+        "heads": [
+          26
+        ],
+        "head_selection_time": "0:00:00.106648"
+      },
+      {
+        "run_key": "tabm-seed-2",
+        "kind": "greedy-heads",
+        "site_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/tabm/seed-2-greedy-heads-evaluation/0",
+        "archived": false,
+        "report_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/tabm/seed-2-greedy-heads-evaluation/0/report.json",
+        "report_bytes": 4503,
+        "report_sha256": "dc5643a9c0a1ebf7f712823a45d9fd7517c437eb92fe4e749f329c261079aea9",
+        "heads": [
+          26,
+          4,
+          1
+        ],
+        "head_selection_time": "0:00:00.447163"
+      }
+    ],
+    "mlp": "No head-selection sibling directories exist for the plain MLP runs."
+  },
+  "provenance_note": "Raw artifacts are byte-for-byte copies. record.json is a normalized copy of the original wrapper record with repository-relative paths; numeric, timing, ordering, exit-code and hash fields are unchanged."
+}

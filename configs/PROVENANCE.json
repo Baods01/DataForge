@@ -1,0 +1,76 @@
+{
+  "kind": "dataforge.config-provenance",
+  "upstream": {
+    "repository": "https://github.com/yandex-research/tabm",
+    "commit": "b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c"
+  },
+  "formal": {
+    "mlp-seed-0": {
+      "path": "configs/mlp-seed-0.toml",
+      "upstream_path": "paper/exp/mlp/why/classif-num-medium-0-wine/0-evaluation/0.toml",
+      "sha256": "e1dd83d9121a546159a1762fb9defc5513fc2be8ea926539ccd86c08b0bc46a0",
+      "bytes": 377,
+      "method": "mlp",
+      "seed": 0,
+      "n_epochs": -1
+    },
+    "mlp-seed-1": {
+      "path": "configs/mlp-seed-1.toml",
+      "upstream_path": "paper/exp/mlp/why/classif-num-medium-0-wine/0-evaluation/1.toml",
+      "sha256": "255aaaad3fef2626c98a8b76c94ad08d3b72ad92e88648d1b13825839f6af4df",
+      "bytes": 377,
+      "method": "mlp",
+      "seed": 1,
+      "n_epochs": -1
+    },
+    "mlp-seed-2": {
+      "path": "configs/mlp-seed-2.toml",
+      "upstream_path": "paper/exp/mlp/why/classif-num-medium-0-wine/0-evaluation/2.toml",
+      "sha256": "de27bc29a60a1a69511c1f73eef4ca1a0939ec943ed8c579e77e2146ce9ef508",
+      "bytes": 377,
+      "method": "mlp",
+      "seed": 2,
+      "n_epochs": -1
+    },
+    "tabm-seed-0": {
+      "path": "configs/tabm-seed-0.toml",
+      "upstream_path": "paper/exp/tabm/why/classif-num-medium-0-wine/0-evaluation/0.toml",
+      "sha256": "e58c0ee1279c39e415d3fc53dba8f65d67159e6af7b82f15fdc03ef547618fa5",
+      "bytes": 413,
+      "method": "tabm",
+      "seed": 0,
+      "n_epochs": -1
+    },
+    "tabm-seed-1": {
+      "path": "configs/tabm-seed-1.toml",
+      "upstream_path": "paper/exp/tabm/why/classif-num-medium-0-wine/0-evaluation/1.toml",
+      "sha256": "7dfc3120ef43583bae1974f756dcd2f382be0083840348c2c13e9e7b0a60aa9c",
+      "bytes": 413,
+      "method": "tabm",
+      "seed": 1,
+      "n_epochs": -1
+    },
+    "tabm-seed-2": {
+      "path": "configs/tabm-seed-2.toml",
+      "upstream_path": "paper/exp/tabm/why/classif-num-medium-0-wine/0-evaluation/2.toml",
+      "sha256": "97b3097c2de1f815c6b09fa040e2f36e4dce4a076df14f3f6726fbde5edb2fea",
+      "bytes": 413,
+      "method": "tabm",
+      "seed": 2,
+      "n_epochs": -1
+    }
+  },
+  "nonformal_smoke": {
+    "mlp-seed-0-1epoch": {
+      "path": "configs/smoke/mlp-seed-0-1epoch.toml",
+      "derived_from": "configs/mlp-seed-0.toml",
+      "derivation": "Only n_epochs changed from -1 to 1; every other field is identical.",
+      "sha256": "98040dbfa0ac0e24e0530a41f737c72d05ae6b4e3761ea0e3db54ff61cb2c2b8",
+      "bytes": 376,
+      "method": "mlp",
+      "seed": 0,
+      "n_epochs": 1,
+      "formal": false
+    }
+  }
+}

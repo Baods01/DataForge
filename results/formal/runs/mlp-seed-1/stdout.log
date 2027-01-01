@@ -1,0 +1,214 @@
+====================================================================================================
+[>>>] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 2027-01-02 03:34:13.571157
+====================================================================================================
+
+{'seed': 1,
+ 'batch_size': 32,
+ 'patience': 16,
+ 'n_epochs': -1,
+ 'gradient_clipping_norm': 1.0,
+ 'amp': True,
+ 'data': {'cache': True, 'path': 'data/classif-num-medium-0-wine', 'num_policy': 'noisy-quantile'},
+ 'optimizer': {'type': 'AdamW', 'lr': 0.0007774571493369261, 'weight_decay': 0.0005833337380590904},
+ 'model': {'arch_type': 'plain',
+           'backbone': {'type': 'MLP', 'n_blocks': 2, 'd_block': 432, 'dropout': 0.0}}}
+
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:00.000620
+(val) 0.804 (test) 0.732 (loss) 0.53664
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:00.668275
+(val) 0.813 (test) 0.752 (loss) 0.48254
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:00.835084
+(val) 0.796 (test) 0.754 (loss) 0.46619
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:00.988873
+(val) 0.839 (test) 0.750 (loss) 0.45793
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:01.153045
+(val) 0.826 (test) 0.749 (loss) 0.44259
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:01.314908
+(val) 0.804 (test) 0.775 (loss) 0.43381
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:01.478245
+(val) 0.826 (test) 0.737 (loss) 0.41598
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:01.634713
+(val) 0.822 (test) 0.765 (loss) 0.41454
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:01.783652
+(val) 0.783 (test) 0.771 (loss) 0.38642
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:01.934558
+(val) 0.817 (test) 0.771 (loss) 0.38632
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:02.079778
+(val) 0.839 (test) 0.778 (loss) 0.36505
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:02.240264
+(val) 0.826 (test) 0.786 (loss) 0.35253
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:02.396240
+(val) 0.817 (test) 0.780 (loss) 0.33155
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:02.560673
+(val) 0.826 (test) 0.773 (loss) 0.32887
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:02.707684
+(val) 0.822 (test) 0.788 (loss) 0.31009
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:02.851813
+(val) 0.843 (test) 0.786 (loss) 0.29136
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:03.012973
+(val) 0.813 (test) 0.784 (loss) 0.28010
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:03.166288
+(val) 0.839 (test) 0.765 (loss) 0.26879
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:03.329770
+(val) 0.830 (test) 0.790 (loss) 0.25208
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:03.489838
+(val) 0.822 (test) 0.777 (loss) 0.23957
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:03.649894
+(val) 0.835 (test) 0.780 (loss) 0.22689
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:03.793986
+(val) 0.839 (test) 0.786 (loss) 0.21253
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:03.949380
+(val) 0.813 (test) 0.786 (loss) 0.20266
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:04.099319
+(val) 0.857 (test) 0.795 (loss) 0.18911
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:04.261019
+(val) 0.826 (test) 0.784 (loss) 0.17714
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:04.410804
+(val) 0.852 (test) 0.769 (loss) 0.17110
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:04.560070
+(val) 0.813 (test) 0.790 (loss) 0.16582
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:04.720058
+(val) 0.830 (test) 0.780 (loss) 0.16139
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:04.881443
+(val) 0.857 (test) 0.788 (loss) 0.14907
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:05.048881
+(val) 0.830 (test) 0.793 (loss) 0.13288
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:05.210304
+(val) 0.852 (test) 0.777 (loss) 0.12904
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:05.358707
+(val) 0.830 (test) 0.773 (loss) 0.13154
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:05.508757
+(val) 0.857 (test) 0.795 (loss) 0.11009
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:05.668080
+(val) 0.852 (test) 0.801 (loss) 0.10869
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:05.836253
+(val) 0.865 (test) 0.784 (loss) 0.09451
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:05.994358
+(val) 0.843 (test) 0.782 (loss) 0.09570
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:06.140117
+(val) 0.865 (test) 0.784 (loss) 0.08291
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:06.293246
+(val) 0.857 (test) 0.782 (loss) 0.07769
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:06.440955
+(val) 0.857 (test) 0.799 (loss) 0.07583
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:06.595232
+(val) 0.852 (test) 0.795 (loss) 0.07276
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:06.755999
+(val) 0.857 (test) 0.790 (loss) 0.06679
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:06.919308
+(val) 0.839 (test) 0.780 (loss) 0.06267
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:07.072625
+(val) 0.843 (test) 0.784 (loss) 0.05625
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:07.218765
+(val) 0.870 (test) 0.775 (loss) 0.05637
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:07.382698
+(val) 0.835 (test) 0.777 (loss) 0.05334
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:07.539322
+(val) 0.865 (test) 0.782 (loss) 0.04823
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:07.687002
+(val) 0.835 (test) 0.780 (loss) 0.04522
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:07.852227
+(val) 0.843 (test) 0.784 (loss) 0.03930
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:08.021525
+(val) 0.848 (test) 0.784 (loss) 0.04245
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:08.174971
+(val) 0.843 (test) 0.782 (loss) 0.03437
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:08.329701
+(val) 0.848 (test) 0.788 (loss) 0.03017
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:08.499168
+(val) 0.861 (test) 0.791 (loss) 0.02483
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:08.653906
+(val) 0.830 (test) 0.791 (loss) 0.02612
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:08.813446
+(val) 0.852 (test) 0.804 (loss) 0.03306
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:08.967336
+(val) 0.830 (test) 0.778 (loss) 0.03045
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:09.118178
+(val) 0.865 (test) 0.786 (loss) 0.02643
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:09.270078
+(val) 0.852 (test) 0.786 (loss) 0.02499
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:09.426004
+(val) 0.848 (test) 0.778 (loss) 0.02353
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:09.583122
+(val) 0.822 (test) 0.784 (loss) 0.02448
+
+[...] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 0:00:09.736804
+(val) 0.857 (test) 0.790 (loss) 0.02021
+
+{'function': 'bin\\model.main',
+ 'gpus': ['NVIDIA GeForce RTX 4060 Laptop GPU'],
+ 'n_parameters': 193106,
+ 'scores': {'train': 0.9916060436485731,
+            'val': 0.8695652173913043,
+            'test': 0.7746741154562383},
+ 'time': '0:00:09.889599'}
+
+====================================================================================================
+[<<<] exp\dataforge-formal-v1\mlp\seed-1-evaluation\0 | 2027-01-02 03:34:24.151995
+====================================================================================================

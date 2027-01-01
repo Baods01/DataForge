@@ -1,0 +1,87 @@
+{
+  "run_index": 2,
+  "method": "mlp",
+  "seed": 2,
+  "order": [
+    "mlp-seed-0",
+    "mlp-seed-1",
+    "mlp-seed-2",
+    "tabm-seed-0",
+    "tabm-seed-1",
+    "tabm-seed-2"
+  ],
+  "cwd": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper",
+  "command": [
+    ".venv/Scripts/python.exe",
+    "bin/model.py",
+    ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/mlp/why/classif-num-medium-0-wine/0-evaluation/2.toml",
+    "--output",
+    "exp/dataforge-formal-v1/mlp/seed-2-evaluation/0"
+  ],
+  "command_line": ".venv/Scripts/python.exe bin/model.py .work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/mlp/why/classif-num-medium-0-wine/0-evaluation/2.toml --output exp/dataforge-formal-v1/mlp/seed-2-evaluation/0",
+  "env_overrides": {
+    "PYTHONUTF8": "1"
+  },
+  "python_executable": ".venv/Scripts/python.exe",
+  "python_version": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+  "config": {
+    "official_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/mlp/why/classif-num-medium-0-wine/0-evaluation/2.toml",
+    "official_sha256": "de27bc29a60a1a69511c1f73eef4ca1a0939ec943ed8c579e77e2146ce9ef508",
+    "snapshot_path": "configs/mlp-seed-2.toml",
+    "snapshot_sha256": "de27bc29a60a1a69511c1f73eef4ca1a0939ec943ed8c579e77e2146ce9ef508",
+    "expected_sha256": "de27bc29a60a1a69511c1f73eef4ca1a0939ec943ed8c579e77e2146ce9ef508",
+    "snapshot_byte_identical": true
+  },
+  "model_py_sha256": "81144b9f520d3e57d9c5b3a8b0dfb1f800191d57dee229148fe88211df15dd19",
+  "data_sha256": {
+    "info.json": "6bd37594be9612f1d73c2749b63a382fe0529288b930d6c26fd3650ab9658cc0",
+    "READY": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "X_num_test.npy": "eeb6803a8ce7e2e6d3a03e7a3eb73f494ab5c08701366d7dc7943cbb36c7db4c",
+    "X_num_train.npy": "6592832ba5b21a14daa21bc6d2d2a900d33477da8848aca0af492c6d19b921ff",
+    "X_num_val.npy": "40624cf98568cd7162550b23471764c2381421acd01e35be40f7eceb2b47b681",
+    "Y_test.npy": "ecea83e25ad3cba15e22f231b83465830a4b48346de48ded3de95bde500a6b04",
+    "Y_train.npy": "89b42dfdcfc8b8b34fd5a42d09c6b279827d960c92aa27c3602023ba615e8817",
+    "Y_val.npy": "0fa2bb1a6346356a68b6ad4def8902bca309d86f7699c4d223b7933780ab4548"
+  },
+  "cache_sha256": {
+    "build_dataset__classif-num-medium-0-wine__ab1828c895a3404e62f53860d501bb2a.pickle": "0efda28400c67c6d5d63c031998538bf96c92d5f0b8c4df0e10e3524e6725565"
+  },
+  "env_lock_sha256": "da1ea76d8098ae931d1c3224253d06c91a9f6312122bd86c7377322c5560f78a",
+  "preflight_json_sha256": "28f7873fa78874e8337e928ae9f6a70b9292764f1b434c9733b3b3314a542b68",
+  "output_path": ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/mlp/seed-2-evaluation/0",
+  "output_rel_path": "exp/dataforge-formal-v1/mlp/seed-2-evaluation/0",
+  "output_parent_preexisting": false,
+  "parent_dirs_created": [
+    ".work/upstream/tabm/tabm-b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c/paper/exp/dataforge-formal-v1/mlp/seed-2-evaluation"
+  ],
+  "expected_official_head_selection_dirs": [],
+  "stdout_path": "results/formal/runs/mlp-seed-2/stdout.log",
+  "stderr_path": "results/formal/runs/mlp-seed-2/stderr.log",
+  "timer": "time.perf_counter() monotonic; start immediately before Popen, end immediately after wait()",
+  "exit_code": 0,
+  "wall_clock_seconds": 9.370287,
+  "wall_clock_perf_start": 9427.3532728,
+  "wall_clock_perf_end": 9436.7235593,
+  "wall_start": "2027-01-02T03:34:29.328390+08:00",
+  "wall_end": "2027-01-02T03:34:38.698820+08:00",
+  "pid": 33304,
+  "recorded_at": "2027-01-02T03:34:38.698820+08:00",
+  "post_exit_observation": {
+    "DONE_exists": true,
+    "report_json_exists": true,
+    "stdout_bytes": 6049,
+    "stderr_bytes": 9534,
+    "stdout_sha256": "348c81fba6d278bad451f3bdda9c1a7ccf56edcdd6b2459aeb7d3f0e2ca238f8",
+    "stderr_sha256": "aea982f122df85f6868d203190a6190e2f0f7c1046fce6ea65e05a77aa0d10cb"
+  },
+  "run_key": "mlp-seed-2",
+  "source": {
+    "record": ".work/formal/runs/mlp-seed-2/record.json",
+    "record_sha256": "74754cf1a41344c17575ff4e674ad68c7ecd805a6bd2f4540f0cbe0f143f4fd0",
+    "verify": ".work/formal/runs/mlp-seed-2/verify.json",
+    "verify_sha256": "f99e02284802b142112ceaa7ea75362e662af594ef8f21d09fdcc7f903a4960c",
+    "preflight": ".work/formal/preflight.json",
+    "preflight_sha256": "28f7873fa78874e8337e928ae9f6a70b9292764f1b434c9733b3b3314a542b68",
+    "path_normalization": "Workspace-absolute paths rewritten relative to the repository root; numeric, timing, ordering, exit-code and hash fields unchanged."
+  }
+}

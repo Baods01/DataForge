@@ -1,0 +1,152 @@
+====================================================================================================
+[>>>] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 2027-01-02 03:35:26.451322
+====================================================================================================
+
+{'seed': 1,
+ 'batch_size': 32,
+ 'patience': 16,
+ 'n_epochs': -1,
+ 'gradient_clipping_norm': 1.0,
+ 'amp': True,
+ 'data': {'cache': True, 'path': 'data/classif-num-medium-0-wine', 'num_policy': 'noisy-quantile'},
+ 'optimizer': {'type': 'AdamW', 'lr': 0.00299601027530377, 'weight_decay': 0.00012536723112106937},
+ 'model': {'arch_type': 'tabm',
+           'k': 32,
+           'share_training_batches': False,
+           'backbone': {'type': 'MLP', 'n_blocks': 4, 'd_block': 480, 'dropout': 0.0}}}
+
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:00.000552
+(val) 0.778 (test) 0.747 (loss) 0.56517
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:01.265480
+(val) 0.804 (test) 0.775 (loss) 0.50247
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:01.544479
+(val) 0.813 (test) 0.777 (loss) 0.47391
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:01.832058
+(val) 0.809 (test) 0.780 (loss) 0.45001
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:02.102970
+(val) 0.804 (test) 0.788 (loss) 0.42959
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:02.378881
+(val) 0.813 (test) 0.778 (loss) 0.40582
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:02.642328
+(val) 0.809 (test) 0.791 (loss) 0.38119
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:02.910341
+(val) 0.813 (test) 0.795 (loss) 0.35686
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:03.190827
+(val) 0.826 (test) 0.793 (loss) 0.32966
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:03.474291
+(val) 0.830 (test) 0.803 (loss) 0.30262
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:03.747316
+(val) 0.835 (test) 0.806 (loss) 0.27414
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:04.032254
+(val) 0.830 (test) 0.806 (loss) 0.25270
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:04.301341
+(val) 0.839 (test) 0.818 (loss) 0.22145
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:04.594356
+(val) 0.835 (test) 0.810 (loss) 0.20603
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:04.857512
+(val) 0.839 (test) 0.823 (loss) 0.18900
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:05.123054
+(val) 0.826 (test) 0.803 (loss) 0.17097
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:05.386840
+(val) 0.839 (test) 0.812 (loss) 0.14544
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:05.645267
+(val) 0.839 (test) 0.810 (loss) 0.13098
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:05.918093
+(val) 0.852 (test) 0.810 (loss) 0.12635
+🌸 New best epoch! 🌸
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:06.196992
+(val) 0.852 (test) 0.810 (loss) 0.11670
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:06.471502
+(val) 0.839 (test) 0.810 (loss) 0.11219
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:06.742478
+(val) 0.835 (test) 0.818 (loss) 0.09959
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:07.011457
+(val) 0.843 (test) 0.816 (loss) 0.09418
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:07.288759
+(val) 0.848 (test) 0.812 (loss) 0.09087
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:07.551633
+(val) 0.852 (test) 0.814 (loss) 0.08381
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:07.817216
+(val) 0.852 (test) 0.818 (loss) 0.07456
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:08.087631
+(val) 0.848 (test) 0.821 (loss) 0.07321
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:08.341067
+(val) 0.848 (test) 0.810 (loss) 0.07722
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:08.620547
+(val) 0.848 (test) 0.808 (loss) 0.07654
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:08.883026
+(val) 0.852 (test) 0.812 (loss) 0.07570
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:09.148893
+(val) 0.848 (test) 0.819 (loss) 0.07391
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:09.411959
+(val) 0.843 (test) 0.814 (loss) 0.06046
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:09.671671
+(val) 0.843 (test) 0.810 (loss) 0.06006
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:09.952682
+(val) 0.848 (test) 0.799 (loss) 0.05030
+
+[...] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 0:00:10.220915
+(val) 0.843 (test) 0.810 (loss) 0.06257
+
+
+====================================================================================================
+[<<<] exp\dataforge-formal-v1\tabm\seed-1-best-head-evaluation\0 | 2027-01-02 03:35:37.853060
+====================================================================================================
+
+
+====================================================================================================
+[<<<] exp\dataforge-formal-v1\tabm\seed-1-greedy-heads-evaluation\0 | 2027-01-02 03:35:38.203956
+====================================================================================================
+
+{'function': 'bin\\model.main',
+ 'gpus': ['NVIDIA GeForce RTX 4060 Laptop GPU'],
+ 'n_parameters': 896576,
+ 'scores': {'train': 0.9921656407386682,
+            'val': 0.8521739130434782,
+            'test': 0.8100558659217877},
+ 'time': '0:00:10.497295'}
+
+====================================================================================================
+[<<<] exp\dataforge-formal-v1\tabm\seed-1-evaluation\0 | 2027-01-02 03:35:38.205981
+====================================================================================================
