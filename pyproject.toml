@@ -33,7 +33,6 @@ extend-exclude = [
     "_docs",
     ".work",
     ".venv",
-    ".agent-teams",
     "pytest-cache-files-*",
 ]
 

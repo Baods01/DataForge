@@ -204,7 +204,7 @@ DataForge/
         └── record.json             仓库相对路径的计时/命令记录
 ```
 
-本地运行期目录都不入库：`.work/`（原始完整现场、记录与冒烟）、`.venv/`、`third_party/tabm/paper/{data,cache,exp}/`、`_docs/`（私有文档仓库）、`.agent-teams/`。完整数据包、checkpoint 权重、TensorBoard events、缓存和虚拟环境永不进入 Git。
+本地运行期目录都不入库：`.work/`（原始完整现场、记录与冒烟）、`.venv/`、`third_party/tabm/paper/{data,cache,exp}/`、`_docs/`（私有文档仓库）。完整数据包、checkpoint 权重、TensorBoard events、缓存和虚拟环境永不进入 Git。
 
 ## 8. 团队分工与贡献
 
@@ -232,4 +232,3 @@ DataForge/
 - **项目原创代码**：`src/dataforge/`、`tests/` 及项目自有文档的许可证**尚未选择**，留待用户定稿前拍板；本轮不创建根 `LICENSE`，也不以任何方式声称原创部分已采用某个许可证。这一待定不影响 `third_party/` 下 Apache-2.0 代码和上游数据的既有许可。
 
 更完整的来源、纳入清单、未修改声明和数据署名见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)；配置和上游子集的逐文件哈希见各自的 `PROVENANCE.json`。
-

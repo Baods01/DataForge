@@ -2,9 +2,6 @@
 _docs/
 .work/
 
-# Agent team coordination state
-.agent-teams/
-
 # Python environments and caches
 .venv/
 __pycache__/
