@@ -2,7 +2,7 @@
 
 > **内部维护者记录（非入门材料）。** 本文是当时对分析证据包与定级结论的一份技术复核记录，面向维护者，保留历史过程与结论；新读者请从根目录 `README.md` 和 `results/analysis/README.md` 开始，不需要先读本文。
 >
-> 文件后来从 `results/analysis/REVIEW.md` 移到 `docs/maintainers/analysis-review.md`，以免与读者说明混淆。记录中的章节号、文件路径、哈希与“当时”的状态属于历史快照；与当前公开文档不一致时，以根目录 `README.md`、`results/analysis/README.md` 及其生成脚本为准。原报告引用过不公开的内部口径文档，相关处已改为指向公开的定级规则（`results/analysis/README.md` 第 2 节）。
+> 文件后来从 `results/analysis/REVIEW.md` 移到 `docs/maintainers/analysis-review.md`，以免与读者说明混淆。记录中的章节号、文件路径、哈希与“当时”的状态属于历史快照；与当前公开文档不一致时，以根目录 `README.md`、`results/analysis/README.md` 及其生成脚本为准。原报告引用过不公开的内部口径文档，相关处已改为指向公开的定级规则（当前见 `results/analysis/README.md` 的“口径说明”小节；该 README 后来改为结果先行、章节重排，本文其余历史章节号按历史快照保留）。
 
 - 复核人：independent-reviewer（未参与 `analyze` 实现、测试编写与产物生成）
 - 复核对象：`results/analysis/` 证据包（`README.md`、`summary.json`、4 个 CSV、2 张 PNG），`src/dataforge/analyze.py`、`src/dataforge/cli.py` 的 `analyze` 子命令、`tests/test_analysis.py`，以及根 `README.md` 的相应修订
@@ -53,7 +53,7 @@
 
 - `D = (1.303538175046548 + 3.5381750465549366 + 2.7932960893854775)/3 = 2.545003103662321` 个百分点（独立复算与 summary 完全一致）；判定用四舍五入到 9 位小数为 `2.545003104`。
 - `W = 3`（严格 `>` 计数，3/3；无平局）。
-- 公开的定级规则（`results/analysis/README.md` 第 2 节）：支持 = `D ≥ 0.65` 个百分点且 `W ≥ 2`；部分支持 = `D > 0` 但不满足上条；不支持 = 有效且 `D ≤ 0`；证据不足 = 有效运行不齐/协议破坏/关键记录缺失。代入：`2.545003104 ≥ 0.65` 且 `3 ≥ 2` → **支持（supported）**。
+- 公开的定级规则（当前见 `results/analysis/README.md` 的“口径说明”小节）：支持 = `D ≥ 0.65` 个百分点且 `W ≥ 2`；部分支持 = `D > 0` 但不满足上条；不支持 = 有效且 `D ≤ 0`；证据不足 = 有效运行不齐/协议破坏/关键记录缺失。代入：`2.545003104 ≥ 0.65` 且 `3 ≥ 2` → **支持（supported）**。
 - 代码核对：`constants.METHODS=("mlp","tabm")`、`SEEDS=(0,1,2)`、`FORMAL_ORDER` 恰为 6 项；`grade_result` 仅在 `evidence_valid` 且配对种子数 == 3 时按 `round(D,9)` 判级，阈值常量 `SUPPORT_MIN_D_PP=0.65`、`SUPPORT_MIN_W=2`，与冻结口径一致。`summary.grading.uses_seeds=[0,1,2]`，无额外种子；`no_significance_test=true`、`auxiliary_metrics_used=false`、`new_seeds_added=false`。
 
 ### 2.4 参数量倍数与端到端墙钟倍数（分子 TabM，分母 MLP）
@@ -93,7 +93,7 @@
 | 论文附录 Table 19（Wine，Single model 列） | 0.7778±0.0153 | 0.7943±0.0124 | 一致 |
 | 作者同划分 15 种子旧报告（0 号划分） | 0.790068±0.013063 | 0.803104±0.006314 | 一致 |
 
-README 4.3 表将两者标为“原文侧参考，不是本机结果”，并声明不混算、不相互混算、不用于本机定级；本机数值只来自 `results/formal` 六次运行。第二条的 `source` 明确写出“未由本次分析重新读取作者仓库”，表述诚实。复核人只在仓库内与公开的定级规则（`results/analysis/README.md` 第 2 节）对照，未联网重新核对论文原表或作者仓库（外部原文核对不在本机证据包可验证范围内）。
+README 4.3 表将两者标为“原文侧参考，不是本机结果”，并声明不混算、不相互混算、不用于本机定级；本机数值只来自 `results/formal` 六次运行。第二条的 `source` 明确写出“未由本次分析重新读取作者仓库”，表述诚实。复核人只在仓库内与公开的定级规则（当前见 `results/analysis/README.md` 的“口径说明”小节）对照，未联网重新核对论文原表或作者仓库（外部原文核对不在本机证据包可验证范围内）。
 
 ## 3. 执行的命令与实测结果
 

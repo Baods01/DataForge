@@ -66,7 +66,7 @@ NumPy 使用银行家舍入：保存的 float32 概率恰为 `0.5` 时，标签�
 # 只读：仅仓库内归档、配置与锁文件
 python -m dataforge verify
 
-# 只读：另外用本地真实标签独立重算准确率（先按根目录 README.md 第 4 节准备数据）
+# 只读：另外用本地真实标签独立重算准确率（先按 docs/guide.md 的“数据准备与校验”准备数据）
 python -m dataforge verify --labels-dir third_party\tabm\paper\data\classif-num-medium-0-wine
 
 # 只读：只复核一次
@@ -79,4 +79,4 @@ python -m dataforge verify --run mlp-seed-2
 
 - **预期输出**：不带参数运行时，首行是 `Archive verification (archive-only): runs 6/6 valid; archive checks 11/11`，随后六行都是 `VALID ... checks=61/61`，最后一行是 `RESULT: PASS (all six valid)`，退出码 0；带 `--labels-dir` 时模式变为 `archive+labels`，每次为 `70/70`，结论相同。默认只读，不写任何文件；只有显式加 `--output <路径>` 才会写出机器可读的 JSON。若要在本地另存一份核验结果，建议输出到临时或 `.work` 下的路径，不要随意覆盖本目录已提交的 `verification.json`。
 - **如果失败**：命令会列出失败项并以退出码 1 结束（例如本目录文件被改动、manifest 与原始文件不符）；先恢复归档文件，不要改 manifest 或 `verification.json` 去迎合检查。
-- **看完原始证据之后**：想直接看汇总、图与定级，打开 [`results/analysis/README.md`](../analysis/README.md)；想在本机重跑六次并核对，按根目录 `README.md` 第 3 节确认前提、第 5.5 节运行，再用 `python -m dataforge verify-rerun` 对照本归档，复核记录见 [`results/repro/README.md`](../repro/README.md)。
+- **看完原始证据之后**：想直接看汇总、图与定级，打开 [`results/analysis/README.md`](../analysis/README.md)（先给主结果、定级、代价与两张嵌图）；想在本机重跑六次并核对，按 [`docs/guide.md`](../../docs/guide.md) 的“环境与开始之前”“正式复跑”确认前提并运行，再用 `python -m dataforge verify-rerun` 对照本归档，复核记录见 [`results/repro/README.md`](../repro/README.md)。

@@ -1,5 +1,7 @@
 # 已有环境复跑复核记录（不是原始正式证据）
 
+> **拿仓库的读者能做什么（先看这里）**：这个目录在仓库里只有这份说明和已保存的 [`verification.json`](verification.json) 可读——它们记录了 2027-01-02 在本机已有环境重跑六次后的逐种子对照与结论。**六次复跑产生的官方输出、checkpoint、日志和包装器记录都不在仓库**（都在被 `.gitignore` 排除的本地目录）。因此，拿到干净副本的读者**不能现场复查**：直接运行 `python -m dataforge verify-rerun` 会因找不到复跑记录/输出而报失败（`核验未通过`，退出码 1，并列出缺失项）。只有在本机已有那六次复跑产物（`.work/dataforge/runs/repro-v1/` 与 `third_party/tabm/paper/exp/dataforge-repro-v1/`）时，才能现场运行并看到下文记录的 `consistent` 结果；要在本机产生这些产物，请按 [`docs/guide.md`](../../docs/guide.md) 的“正式复跑”在这套已验证环境里重新运行六次。已验证的重跑环境仅限：Windows 11 + 仓内已有 `.venv`（Python 3.12.4、torch 2.2.0+cu118）+ 已准备数据 + NVIDIA GeForce RTX 4060 Laptop GPU 8 GB；其它 GPU、驱动、系统或全新 `.venv` 未验证。
+
 这是一份小型、可入库的复核记录：2027-01-02，在本机**已有** `.venv`、已有冻结数据和已有依赖的前提下，按原配置、原种子、原顺序重新运行了六次正式配置，并用只读入口 `python -m dataforge verify-rerun` 逐次对照归档。它**不替代** [`results/formal/`](../formal/README.md) 的原始六次正式归档，不修改原 `manifest.json`、`verification.json` 或原始 `.work` 现场，也**不用于改写** [`results/analysis/`](../analysis/README.md) 的数值、图或定级；正式结论仍以分析证据包为准。
 
 机器可读的完整核验结果见同目录的 [`verification.json`](verification.json)。本文件只做摘要和阅读指引。
@@ -67,8 +69,8 @@ python -m dataforge verify-rerun --output .work\dataforge\rerun-check.json
 ```
 
 - **成功看什么**：首行 `Rerun verification: runs 6/6 valid; global checks 11/11`；每个种子一行 `VALID ... checks=50/50 comparison=identical` 及准确率/参数量对照；最后 `RESULT: CONSISTENT (all six valid; compared values identical to results/formal)`，退出码 0。墙钟行明确标注为仅观测。
-- **失败是什么意思**：退出码 1。若判定为 `INVALID`，说明六次复跑记录/官方产物不齐、退出码非零、顺序或身份不符、配置/来源不符、报告与摘要/预测不一致等；看打印的失败项与 `checks_failed` 定位，缺失的本地复跑产物可以按根目录 `README.md` 第 5.5 节重跑补齐（不要让核验去改归档）。若判定为 `DIFFERENT`，说明六次技术有效但某些比较字段与归档不相等，`runs[*].comparison.differing_fields` 会逐项列出；**不要调容差、改归档或挑种子来凑一致**，应如实报告差异。
+- **失败是什么意思**：退出码 1。若判定为 `INVALID`，说明六次复跑记录/官方产物不齐、退出码非零、顺序或身份不符、配置/来源不符、报告与摘要/预测不一致等；看打印的失败项与 `checks_failed` 定位，缺失的本地复跑产物可以按 [`docs/guide.md`](../../docs/guide.md) 的“正式复跑”重跑补齐（不要让核验去改归档；干净副本没有这些产物，按上文只能读已保存记录）。若判定为 `DIFFERENT`，说明六次技术有效但某些比较字段与归档不相等，`runs[*].comparison.differing_fields` 会逐项列出；**不要调容差、改归档或挑种子来凑一致**，应如实报告差异。
 - **标签可有可无**：本机冻结标签存在时附带逐划分 `np.round` 重算；若标签目录不在，就跳过这一项并在 `labels.recomputed_from_predictions` 标为 `false`，其余结构检查和与归档的比较仍照常执行。核验本身不需要 `.venv` 或 GPU。
-- **想再训练一次**：默认的 `repro-v1` 路径若已存在，固定入口会拒绝覆盖。换用新的 `--output-root`（必须在 `third_party/tabm/paper/exp/` 下）和 `--records-root`（必须在 `.work/` 下）后，把同样两个选项传给 `verify-rerun --output-root ... --records-root ...` 即可核验新路径；也可以自行移走旧的被忽略目录再按原命令重跑。新的复跑可能得到不同的墙钟，甚至末位数值不同；核验会按同一精确规则如实给出结论。
+- **想在本机再复跑一遍**：默认的 `repro-v1` 路径若已存在，固定入口会拒绝覆盖。换用新的 `--output-root`（必须在 `third_party/tabm/paper/exp/` 下）和 `--records-root`（必须在 `.work/` 下）后，把同样两个选项传给 `verify-rerun --output-root ... --records-root ...` 即可核验新路径；也可以自行移走旧的被忽略目录再按原命令重跑。**仍然是原来的两种方法 × 三个种子、原配置、原顺序，不新增模型、种子或调参，也不是重建环境**；并且只有在这套已验证环境（Windows 11 + 仓内已有 `.venv` + 已准备数据 + NVIDIA GeForce RTX 4060 Laptop GPU 8 GB）中才验证过，其它 GPU、驱动、系统或全新 `.venv` 未验证。新的复跑可能得到不同的墙钟，甚至末位数值不同；核验会按同一精确规则如实给出结论。
 
 **记录边界**：本目录只有这次复跑的摘要与小型 JSON。官方完整输出、checkpoint、缓存、数据、`.venv` 和原始日志都不入库；`results/formal` 仍是原六次正式证据，`results/analysis` 仍是基于原六次正式证据生成的结论。

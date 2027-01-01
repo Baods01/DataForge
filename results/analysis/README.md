@@ -1,75 +1,16 @@
 # 正式结果分析证据包
 
-> **只想看结果，不需要运行任何命令。** 本文件就是结果说明：直接读下面的“结果摘要”、表格与两张图即可。本目录是分析证据包，不是课程报告正文。
+> **只想看结果，不需要运行任何命令。** 下面第 1 节直接给出主结果、定级与代价，并嵌入两张图；重算/试跑说明与口径都在结果之后。本目录是分析证据包，不是完整研究报告，不包含报告正文或演示文稿。
 >
-> **本目录是生成物。** 它由 `python -m dataforge analyze` 只读消费 `results/formal/` 中六次正式运行的原始小产物后整体生成；数值、表、图与本文件出自同一次分析，重跑会整体重写。要改措辞、表格或图，请修改生成脚本 `src/dataforge/analyze.py` 后重跑，不要手改本目录中的产物。脚本不训练、不重跑、不新增种子，也不修改 `results/formal/`。
+> **本目录是生成物。** 它由 `python -m dataforge analyze` 只读消费 `results/formal/` 中六次正式运行的原始小产物后整体生成；数值、表、图与本文件出自同一次分析，重跑会整体重写本目录。要改措辞、表格或图，请修改生成脚本 `src/dataforge/analyze.py` 后重跑，不要手改本目录中的产物。脚本不训练、不重跑、不新增种子，也不修改 `results/formal/`。
 
-## 1. 重算、试跑与复核
+## 1. 先看结果
 
-**先提醒：核验、试跑或修改分析时，请用 `--output-dir` 把结果写到临时或其他目录，不要覆盖已提交的证据包。** 例如下面统一写到被忽略的 `.work\dataforge\analysis-try`；确认无误后，再由维护者决定是否更新 `results/analysis/` 中已提交的版本。
+### 1.1 证据有效性
 
-**开始条件**：在仓库根执行；系统 Python ≥ 3.11（本机为 3.12.4），已安装 numpy 与 matplotlib（仅画图用到），并先设置 `PYTHONPATH`。分析不训练、不需要 `.venv` 或 GPU、不联网、不安装新包。缺少 numpy 时命令在导入阶段就会失败；缺少 matplotlib 时会在生成图的步骤失败；训练环境锁 `requirements.lock.txt` 不参与这里的分析。
+只读核验模式 `archive+labels`，`6/6` 次有效运行，`all_valid=True`，归档级检查 `11/11` 通过。
 
-**干净克隆里没有数据标签时**：`Y_*.npy` 不入 Git。若还没有按根目录 `README.md` 第 4 节准备冻结数据，直接运行默认的 `python -m dataforge analyze` 会得到 archive-only 版本：准确率、效率与定级仍可从归档报告生成（退出码 0），但 `confusion_matrices.csv` 只有表头、`summary.json` 中逐种子混淆矩阵为空，生成的 `README.md` 也是 archive-only 文本，因此**与本目录已提交的完整版不同**。这是预期的降级，不是运行失败，也不应手工改回。
-
-**要与已提交版本一致**：先按根目录 `README.md` 第 4 节把冻结数据准备到默认路径 `third_party/tabm/paper/data/classif-num-medium-0-wine`（其中含 `Y_train.npy`、`Y_val.npy`、`Y_test.npy`），核对这个路径后运行 `analyze`；脚本会自动发现并校验三份标签的 SHA-256，通过后使用 `archive+labels` 模式。也可以显式用 `--labels-dir` 指向该目录；显式指定的目录缺失或哈希不符会报错（非零退出），自动发现失败则退回 archive-only。
-
-```powershell
-$env:PYTHONPATH = "src"
-
-# 推荐：只读 results/formal，把完整分析（有本地冻结标签时为 archive+labels）写到临时目录
-python -m dataforge analyze --output-dir .work\dataforge\analysis-try
-
-# 可选：显式指定标签目录（先按根 README.md 第 4 节准备；该目录必须是冻结版本）
-python -m dataforge analyze --labels-dir third_party\tabm\paper\data\classif-num-medium-0-wine --output-dir .work\dataforge\analysis-try
-
-# 只复核原始归档（与 analyze 内部的只读核验相同；不写文件）
-python -m dataforge verify --labels-dir third_party\tabm\paper\data\classif-num-medium-0-wine
-
-# 只有按根 README.md 第 5.5 节在本机重跑过六次之后才有意义；核验复跑的说明见 results/repro/README.md
-python -m dataforge verify-rerun
-
-# 贡献代码时运行：代码风格检查与测试（需要系统已有的 ruff、pytest）
-ruff check .
-ruff format --check .
-pytest -q
-```
-
-- **`analyze` 会写什么、成功看什么**：在统计前先调用既有只读核验（有冻结标签时为 `archive+labels`，否则为 `archive-only`），然后只向 `--output-dir` 指定的目录写入 8 个文件（`summary.json`、4 个 CSV、2 张 PNG、`README.md`）。成功标志是退出码 0，并打印 `Analysis written: <目录> (8 files); evidence 6/6 valid (<模式>)`；证据无效（例如有效运行不齐）时退出码 1，但仍会写出证据包，定级为“证据不足”。下一步：打开输出目录的 `README.md` 阅读结果；不要用试跑输出直接覆盖已提交版本。
-- 同一输入与同一环境下重复运行应得到字节一致的产物；Python 版本、numpy/matplotlib 版本或机器不同可能改变浮点末位或 PNG 字节，但数值口径不变。
-- 输出目录不能是仓库根、`results/formal` 或 `results/formal` 的祖先目录，脚本拒绝覆盖原始证据。`verify` 只读，成功时打印 `RESULT: PASS (all six valid)` 并退出 0；`verify-rerun` 的用法、成功含义与墙钟差异说明见根目录 `README.md` 第 5.6 节和 `results/repro/README.md`。这两个核验入口都不训练、不改写原始归档或分析产物。
-
-## 2. 数据来源与统计/计时口径
-
-- **唯一本机结果来源**：`results/formal/runs/<method>-seed-<n>/` 的六份归档。逐次测试准确率取 `report.json` 的 `metrics.test.accuracy`，并与 `summary.json` 的 `scores.test` 核对一致；参数量取 `report.json`/`summary.json` 的 `n_parameters`；端到端墙钟取 `record.json` 的 `wall_clock_seconds`。
-- **准确率**：冻结测试划分（537 条）上的二分类准确率，越大越好；同时给小数与百分点（百分点 = 小数 × 100）。
-- **逐方法统计**：三种子逐次值、算术均值、样本标准差（分母 n−1）、最小值、最大值与范围（最大值−最小值）；不得只报最好一次。小数口径与百分点口径分别列出。
-- **“支持 / 部分支持 / 不支持 / 证据不足”是什么意思**：它们是对一个具体问题的白话工程判定——“在**本机**、这套固定配置和种子 0、1、2 下，TabM 的平均测试准确率是否高于 MLP，而且高得超过事先约定的门槛？”四个等级按事先约定的规则给出，不是显著性检验，不表示“统计上显著更好”，也不代表在别的数据、配置、机器或种子上同样成立。
-- **定级规则（精确表述）**：只用种子 0、1、2。`d_i = Acc_TabM(i) − Acc_MLP(i)`（百分点）；`D` 为三个 `d_i` 的算术平均；`W` 为 TabM 准确率严格更高的种子数。支持 = `D ≥ 0.65` 个百分点且 `W ≥ 2`（既要有一定幅度的平均优势，也要至少两个种子同向）；部分支持 = `D > 0` 但不满足上条（平均略高，但幅度或同向种子数不够）；不支持 = 证据有效且 `D ≤ 0`；证据不足 = 有效运行不齐、协议破坏或关键记录缺失，此时不下方法优劣结论。判定前为避免二进制浮点误差，`D` 四舍五入到 9 位小数（1e-9 个百分点）。不做显著性检验，不用辅助指标改级，不新增种子。
-- **参数与耗时倍数**：分子均为 TabM，分母均为 MLP。参数量倍数 = TabM 参数量 ÷ MLP 参数量（各方法三次运行应一致；不一致时不作单一倍数解释）。耗时主口径只使用 `record.json` 的端到端墙钟 `wall_clock_seconds`：逐次列出，并以三次中位数之比作为主倍数（TabM 中位数 ÷ MLP 中位数）；逐种子配对倍数仅作描述，不是主口径。
-- **墙钟边界**：`time.perf_counter()` 单调计时，从调用 `Popen` 前一刻开始，到 `wait()` 返回后一刻结束；覆盖解释器启动、导入、数据加载、完整训练、每轮验证、早停、最佳 checkpoint 重载、收尾评测、TabM 官方 head-selection（若执行）和写出完成标记；不含安装、下载、人工操作、配置快照或事后核验/汇总/绘图。
-- **官方 `report.time` 旁证**：它是官方入口内部 timer，仅另名单列作旁证，不参与主口径耗时倍数，也不参与定级；不得与端到端墙钟混用或互相替代。
-- **混淆矩阵**：只用测试划分；取本地冻结 `Y_test.npy` 与归档 `predictions.npz` 的 `test` 概率，按官方 `np.round` 口径得到预测标签后计数（NumPy 银行家舍入，精确 0.5 判为类 0）。它只作透明性说明，不新增验收线，不替代准确率。
-- **原文参考**：论文附录 Table 19 与作者同划分 15 种子旧报告两套值单列，均属原文侧历史参考，不是本机结果，不混算、不只挑一套、不用于定级。
-
-## 3. 输出清单
-
-| 文件 | 内容 |
-|---|---|
-| `summary.json` | 机器可读的完整汇总：逐次与逐方法统计、逐种子差值、D/W/定级、参数量、端到端墙钟、`report.time` 旁证、两套原文参考、混淆矩阵与证据有效性。 |
-| `summary_runs.csv` | 六次运行逐次明细（测试准确率小数/百分点、参数量、墙钟、官方 timer、混淆矩阵计数；无效运行留空）。 |
-| `summary_methods.csv` | 两种方法的逐方法统计（均值、样本标准差、范围、中位数等，小数与百分点两套）。 |
-| `seed_differences.csv` | 逐种子 MLP/TabM 准确率与差值 d_i（小数与百分点）、TabM 是否更高、是否纳入定级。 |
-| `confusion_matrices.csv` | 逐种子测试混淆矩阵（TN/FP/FN/TP）与 np.round 重算准确率；无标签时只有表头。 |
-| `accuracy_by_seed.png` | 测试准确率逐种子折线 + 三种子均值±样本标准差柱图。 |
-| `cost_comparison.png` | 代价对比：参数量柱图；端到端墙钟逐次点与三次中位数。 |
-| `README.md` | 本文件，由脚本生成。 |
-
-## 4. 结果摘要
-
-**证据有效性**：只读核验模式 `archive+labels`，`6/6` 次有效运行，`all_valid=True`，归档级检查 `11/11` 通过。
-
-### 4.1 主结果：测试准确率（三种子逐次、均值±样本标准差、范围）
+### 1.2 主结果：测试准确率（三种子逐次、均值±样本标准差、范围）
 
 | 方法 | seed 0：小数（百分点） | seed 1：小数（百分点） | seed 2：小数（百分点） | 均值±样本标准差（小数） | 均值±样本标准差（百分点） | 范围（小数） | 范围（百分点） |
 |---|---|---|---|---|---|---|---|
@@ -78,7 +19,11 @@ pytest -q
 
 所有有效种子都进入统计；标准差为样本标准差（分母 n−1）。范围列括号内为最小–最大。
 
-### 4.2 逐种子差值与按固定规则的定级
+![测试准确率逐种子对比：MLP 与 TabM 的逐种子折线，以及三种子均值±样本标准差柱图](accuracy_by_seed.png)
+
+图 1：测试准确率逐种子与三种子均值（误差线为样本标准差）；图片文件为同目录的 `accuracy_by_seed.png`。
+
+### 1.3 逐种子差值与按固定规则的定级
 
 | 种子 | MLP 测试准确率（小数） | TabM 测试准确率（小数） | d_i = TabM − MLP（百分点） | TabM 更高 | 纳入定级 |
 |---|---|---|---|---|---|
@@ -88,16 +33,9 @@ pytest -q
 
 `D = mean(d_i) = 2.5450` 个百分点；`W = 3/3`（TabM 更高的种子数）。**定级：支持**（`supported`；支持：D ≥ 0.65 个百分点且 W ≥ 2）。
 
-### 4.3 两套原文参考（单列，非本机结果）
+“支持 / 部分支持 / 不支持 / 证据不足”是对“本机上 TabM 平均测试准确率是否高于 MLP、高得是否超过事先约定的工程门槛”的判定，**不是显著性检验，也不是统计显著的证明**；四个等级的完整含义与精确规则见第 3 节。
 
-| 来源（原文侧历史参考） | MLP | TabM | 性质 |
-|---|---|---|---|
-| 论文附录 Table 19（Wine，Single model 列） | 0.7778±0.0153 | 0.7943±0.0124 | 原文侧参考，不是本机结果 |
-| 作者同划分 15 种子旧报告（0 号划分） | 0.790068±0.013063 | 0.803104±0.006314 | 原文侧参考，不是本机结果 |
-
-两套原文参考均不与本机六次结果混算、不相互混算，也不用于本机定级；本机数值只来自 `results/formal` 的六次运行。
-
-### 4.4 效率代价：参数量与端到端墙钟
+### 1.4 效率代价：参数量与端到端墙钟
 
 | 方法 | 参数量（seed 0 / 1 / 2） | 端到端墙钟逐次 s（seed 0 / 1 / 2） | 端到端墙钟中位数 s | 官方 report.time 逐次（旁证） | report.time 中位数 s（旁证） |
 |---|---|---|---|---|---|
@@ -117,9 +55,22 @@ pytest -q
 
 在本固定划分、本配置、本机条件与种子 0/1/2 下，TabM 的测试准确率均值比 MLP 高 2.5450 个百分点（D > 0，3/3 个种子更高）；代价是参数量是 MLP 的 4.6429 倍（分子 TabM 896,576 ÷ 分母 MLP 193,106，绝对差 +703,470 个参数，相对 MLP +364.29%）；端到端墙钟中位数为 MLP 的 1.4196 倍（分子 TabM 中位数 13.302175 s ÷ 分母 MLP 中位数 9.370287 s，中位数多 3.931888 s，相对 MLP +41.96%，即 TabM 更慢）；逐种子配对看，TabM 3/3 次更慢、0 次更快、0 次持平。按事先冻结的规则，这一优势（D ≥ 0.65 个百分点且 W ≥ 2）达到实际意义门槛：以准确率为先、且可接受上述参数与耗时开销为前提，可以认为这组三跑中收益抵得上代价；若部署对参数预算或时延有硬约束，代价仍可能不可接受，也不能外推为普遍值得。
 
-### 4.5 逐种子测试混淆矩阵（透明性说明）
+![代价对比：参数量柱图，以及端到端墙钟逐次值与三次中位数](cost_comparison.png)
 
-真实标签来源：`third_party/tabm/paper/data/classif-num-medium-0-wine`（SHA-256 与冻结数据清单一致）。矩阵行=真实标签，列=预测标签，列序为 [0, 1]。
+图 2：参数量与端到端墙钟的代价对比（墙钟点为逐次值，横线为三次中位数；`report.time` 仅另作旁证）；图片文件为同目录的 `cost_comparison.png`。
+
+### 1.5 两套原文参考（单列，非本机结果）
+
+| 来源（原文侧历史参考） | MLP | TabM | 性质 |
+|---|---|---|---|
+| 论文附录 Table 19（Wine，Single model 列） | 0.7778±0.0153 | 0.7943±0.0124 | 原文侧参考，不是本机结果 |
+| 作者同划分 15 种子旧报告（0 号划分） | 0.790068±0.013063 | 0.803104±0.006314 | 原文侧参考，不是本机结果 |
+
+两套原文参考均不与本机六次结果混算、不相互混算，也不用于本机定级；本机数值只来自 `results/formal` 的六次运行。
+
+### 1.6 逐种子测试混淆矩阵（透明性说明）
+
+真实标签来源：`third_party/tabm/paper/data/classif-num-medium-0-wine`（SHA-256 与固定数据清单一致）。矩阵行=真实标签，列=预测标签，列序为 [0, 1]。
 
 | run_key | TN（真0预0） | FP（真0预1） | FN（真1预0） | TP（真1预1） | 正确/总数 | np.round 重算准确率（小数） | 与报告差 | 精确 0.5 平局数 |
 |---|---|---|---|---|---|---|---|---|
@@ -130,22 +81,85 @@ pytest -q
 | tabm-seed-1 | 209 | 63 | 39 | 226 | 435/537 | 0.810055865922 | 0 | 0 |
 | tabm-seed-2 | 207 | 65 | 40 | 225 | 432/537 | 0.804469273743 | 0 | 0 |
 
-六个测试混淆矩阵均由 `Y_test.npy` 与归档预测按 `np.round` 重算，重算准确率与报告一致（差值均为 0）。混淆矩阵只作透明性说明，不新增验收线，也不替代准确率。
+六个测试混淆矩阵均由 `Y_test.npy` 与归档预测按 `np.round` 重算，重算准确率与报告一致（差值均为 0）。混淆矩阵只作透明性说明，不新增判定门槛，也不替代准确率。
 
-## 5. 适用边界
+## 2. 适用边界与已知缺口
+
+### 2.1 适用边界
 
 - 结论只限：本固定划分（官方 `classif-num-medium-0-wine`，测试 537 条）、本配置（官方调参的普通 MLP 与普通 TabM）、本机条件（Windows 11、Python 3.12.4、torch 2.2.0+cu118、NVIDIA GeForce RTX 4060 Laptop GPU 8 GB）、预先固定的 3 个种子（0、1、2）。
 - 不做显著性检验；不把 6 次运行或三个种子说成统计显著，不把本次均值优势说成稳定、普遍的优势，也不把任何结果说成否定整篇论文或全部效率主张。
 - 效率结论只是在同机、同设备、同计时方式下各正式运行一次的端到端墙钟；每次只有一次运行，墙钟可能受机器负载影响，不应外推为与硬件无关的常数，也不预设 TabM 更快或更优。
 - 两套原文参考（Table 19 与作者 15 种子旧报告）与本机结果不是同一批实验，样本量、随机性与计时环境不同；只并排展示，不混算、不据此改写本机定级。
-- 本证据包不写课程报告正文、PDF 或 PPT；不重训、不新增种子、不改 `results/formal` 原始证据、manifest 或 verification。
+- 本证据包不是完整研究报告，不包含报告正文、PDF 或演示文稿；不重训、不新增种子、不改 `results/formal` 原始证据、manifest 或 verification。
 
-## 6. 已知缺口
+### 2.2 已知缺口
 
 - 仅三个预先固定的种子，无法估计更广种子分布下的不确定性；按固定规则不新增种子、不做显著性检验。
 - 每次仅一次正式运行，没有重复计时；耗时主口径只依赖 `record.json` 的端到端墙钟，没有纯训练阶段耗时拆分（如需报告须另起名称与边界）。
-- 本地 Wine 数据不入 Git；没有冻结标签时只能重跑 archive-only 分析，混淆矩阵列留空。
+- 本地 Wine 数据不入 Git；没有固定标签时只能重跑 archive-only 分析，混淆矩阵列留空。
 - 辅助产物（TabM 官方 head-selection 目录、TensorBoard events、checkpoint）不归档，不纳入本分析。
+
+## 3. 口径说明：这些数字怎么来的
+
+- **唯一本机结果来源**：`results/formal/runs/<method>-seed-<n>/` 的六份归档。逐次测试准确率取 `report.json` 的 `metrics.test.accuracy`，并与 `summary.json` 的 `scores.test` 核对一致；参数量取 `report.json`/`summary.json` 的 `n_parameters`；端到端墙钟取 `record.json` 的 `wall_clock_seconds`。
+- **准确率**：固定测试划分（537 条）上的二分类准确率，越大越好；同时给小数与百分点（百分点 = 小数 × 100）。
+- **逐方法统计**：三种子逐次值、算术均值、样本标准差（分母 n−1）、最小值、最大值与范围（最大值−最小值）；不得只报最好一次。小数口径与百分点口径分别列出。
+- **“支持 / 部分支持 / 不支持 / 证据不足”是什么意思**：它们是对一个具体问题的白话工程判定——“在**本机**、这套固定配置和种子 0、1、2 下，TabM 的平均测试准确率是否高于 MLP，而且高得超过事先约定的门槛？”四个等级按事先约定的规则给出，不是显著性检验，不表示“统计上显著更好”，也不代表在别的数据、配置、机器或种子上同样成立。
+- **定级规则（精确表述）**：只用种子 0、1、2。`d_i = Acc_TabM(i) − Acc_MLP(i)`（百分点）；`D` 为三个 `d_i` 的算术平均；`W` 为 TabM 准确率严格更高的种子数。支持 = `D ≥ 0.65` 个百分点且 `W ≥ 2`（既要有一定幅度的平均优势，也要至少两个种子同向）；部分支持 = `D > 0` 但不满足上条（平均略高，但幅度或同向种子数不够）；不支持 = 证据有效且 `D ≤ 0`；证据不足 = 有效运行不齐、协议破坏或关键记录缺失，此时不下方法优劣结论。判定前为避免二进制浮点误差，`D` 四舍五入到 9 位小数（1e-9 个百分点）。不做显著性检验，不用辅助指标改级，不新增种子。
+- **参数与耗时倍数**：分子均为 TabM，分母均为 MLP。参数量倍数 = TabM 参数量 ÷ MLP 参数量（各方法三次运行应一致；不一致时不作单一倍数解释）。耗时主口径只使用 `record.json` 的端到端墙钟 `wall_clock_seconds`：逐次列出，并以三次中位数之比作为主倍数（TabM 中位数 ÷ MLP 中位数）；逐种子配对倍数仅作描述，不是主口径。
+- **墙钟边界**：`time.perf_counter()` 单调计时，从调用 `Popen` 前一刻开始，到 `wait()` 返回后一刻结束；覆盖解释器启动、导入、数据加载、完整训练、每轮验证、早停、最佳 checkpoint 重载、收尾评测、TabM 官方 head-selection（若执行）和写出完成标记；不含安装、下载、人工操作、配置快照或事后核验/汇总/绘图。
+- **官方 `report.time` 旁证**：它是官方入口内部 timer，仅另名单列作旁证，不参与主口径耗时倍数，也不参与定级；不得与端到端墙钟混用或互相替代。
+- **混淆矩阵**：只用测试划分；取本地固定 `Y_test.npy` 与归档 `predictions.npz` 的 `test` 概率，按官方 `np.round` 口径得到预测标签后计数（NumPy 银行家舍入，精确 0.5 判为类 0）。它只作透明性说明，不新增判定门槛，不替代准确率。
+- **原文参考**：论文附录 Table 19 与作者同划分 15 种子旧报告两套值单列，均属原文侧历史参考，不是本机结果，不混算、不只挑一套、不用于定级。
+
+## 4. 输出清单
+
+| 文件 | 内容 |
+|---|---|
+| `summary.json` | 机器可读的完整汇总：逐次与逐方法统计、逐种子差值、D/W/定级、参数量、端到端墙钟、`report.time` 旁证、两套原文参考、混淆矩阵与证据有效性。 |
+| `summary_runs.csv` | 六次运行逐次明细（测试准确率小数/百分点、参数量、墙钟、官方 timer、混淆矩阵计数；无效运行留空）。 |
+| `summary_methods.csv` | 两种方法的逐方法统计（均值、样本标准差、范围、中位数等，小数与百分点两套）。 |
+| `seed_differences.csv` | 逐种子 MLP/TabM 准确率与差值 d_i（小数与百分点）、TabM 是否更高、是否纳入定级。 |
+| `confusion_matrices.csv` | 逐种子测试混淆矩阵（TN/FP/FN/TP）与 np.round 重算准确率；无标签时只有表头。 |
+| `accuracy_by_seed.png` | 测试准确率逐种子折线 + 三种子均值±样本标准差柱图（见 1.2 嵌图）。 |
+| `cost_comparison.png` | 代价对比：参数量柱图；端到端墙钟逐次点与三次中位数（见 1.4 嵌图）。 |
+| `README.md` | 本文件，由脚本生成。 |
+
+## 5. 重算、试跑与复核（会改写生成物，先读提醒）
+
+**先提醒：本目录是生成物，默认的 `python -m dataforge analyze` 会整体重写 `results/analysis/` 中的 8 个文件（包括本 README、JSON/CSV 与两张 PNG）。只想看结果不要运行；要核验、试跑或修改分析，请用 `--output-dir` 把结果写到临时或其他目录，不要覆盖已提交证据包。** 例如下面统一写到被忽略的 `.work\dataforge\analysis-try`；确认无误后，再由维护者决定是否更新 `results/analysis/` 中已提交的版本。
+
+**开始条件**：在仓库根执行；系统 Python ≥ 3.11（本机为 3.12.4），已安装 numpy 与 matplotlib（仅画图用到），并先设置 `PYTHONPATH`。分析不训练、不需要 `.venv` 或 GPU、不联网、不安装新包。缺少 numpy 时命令在导入阶段就会失败；缺少 matplotlib 时会在生成图的步骤失败；训练环境锁 `requirements.lock.txt` 不参与这里的分析。可先运行 [`docs/guide.md`](../../docs/guide.md) 的“只读自检”命令确认这些工具是否存在；本仓库不提供从零安装教程。
+
+**干净克隆里没有数据标签时**：`Y_*.npy` 不入 Git。若还没有按 [`docs/guide.md`](../../docs/guide.md) 的“数据准备与校验”准备固定数据，直接运行默认的 `python -m dataforge analyze` 会用 archive-only 版本整体覆盖 `results/analysis/`：准确率、效率与定级仍可从归档报告生成（退出码 0），但 `confusion_matrices.csv` 只有表头、`summary.json` 中逐种子混淆矩阵为空，生成的证据包（至少 `summary.json`、`confusion_matrices.csv` 与本 `README.md`）因此**与已提交的完整版不同**。这是预期的降级，不是运行失败，也不应手工改回；只想看结果或现场核验时不要运行默认命令。
+
+**要与已提交版本一致**：先按 [`docs/guide.md`](../../docs/guide.md) 的“数据准备与校验”把固定数据准备到默认路径 `third_party/tabm/paper/data/classif-num-medium-0-wine`（其中含 `Y_train.npy`、`Y_val.npy`、`Y_test.npy`），核对这个路径后运行 `analyze`；脚本会自动发现并校验三份标签的 SHA-256，通过后使用 `archive+labels` 模式。也可以显式用 `--labels-dir` 指向该目录；显式指定的目录缺失或哈希不符会报错（非零退出），自动发现失败则退回 archive-only。
+
+```powershell
+$env:PYTHONPATH = "src"
+
+# 推荐：只读 results/formal，把完整分析（有本地固定标签时为 archive+labels）写到临时目录
+python -m dataforge analyze --output-dir .work\dataforge\analysis-try
+
+# 可选：显式指定标签目录（先按 docs/guide.md 的“数据准备与校验”准备；目录必须是固定版本）
+python -m dataforge analyze --labels-dir third_party\tabm\paper\data\classif-num-medium-0-wine --output-dir .work\dataforge\analysis-try
+
+# 只复核原始归档（与 analyze 内部的只读核验相同；不写文件）
+python -m dataforge verify --labels-dir third_party\tabm\paper\data\classif-num-medium-0-wine
+
+# 只有按 docs/guide.md 的“正式复跑”在本机重跑过六次之后才有意义；核验复跑的说明见 results/repro/README.md
+python -m dataforge verify-rerun
+
+# 贡献代码时运行：代码风格检查与测试（需要系统已有的 ruff、pytest）
+ruff check .
+ruff format --check .
+pytest -q
+```
+
+- **`analyze` 会写什么、成功看什么**：在统计前先调用既有只读核验（有固定标签时为 `archive+labels`，否则为 `archive-only`），然后只向 `--output-dir` 指定的目录写入 8 个文件（`summary.json`、4 个 CSV、2 张 PNG、`README.md`）。成功标志是退出码 0，并打印 `Analysis written: <目录> (8 files); evidence 6/6 valid (<模式>)`；证据无效（例如有效运行不齐）时退出码 1，但仍会写出证据包，定级为“证据不足”。下一步：打开输出目录的 `README.md` 阅读结果；不要用试跑输出直接覆盖已提交版本。
+- 同一输入与同一环境下重复运行应得到字节一致的产物；Python 版本、numpy/matplotlib 版本或机器不同可能改变浮点末位或 PNG 字节，但数值口径不变。
+- 输出目录不能是仓库根、`results/formal` 或 `results/formal` 的祖先目录，脚本拒绝覆盖原始证据。`verify` 只读，成功时打印 `RESULT: PASS (all six valid)` 并退出 0；`verify-rerun` 的用法、成功含义与墙钟差异说明见 [`docs/guide.md`](../../docs/guide.md) 的“只读核验新复跑”和 `results/repro/README.md`。这两个核验入口都不训练、不改写原始归档或分析产物。
 
 ---
 生成信息：`dataforge.formal-analysis` v1，由 `python -m dataforge analyze` 生成；输入为 `results/formal`，标签目录为 `third_party/tabm/paper/data/classif-num-medium-0-wine`。
